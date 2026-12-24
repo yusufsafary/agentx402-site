@@ -1,7 +1,7 @@
 /* AgentX402 front end v1. Status, queue, explorer, market, motion. */
 (function () {
   "use strict";
-  var API = "https://agentx402-api.houseartbase.workers.dev";
+  var API = "https://agentx402-api.pages.dev";
   var BNB_CHAIN_ID = "0x38"; /* 56 */
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -37,7 +37,7 @@
   /* tape */
   var tape = $("#tape");
   if (tape) {
-    var items = ["OPENING SOON", "AGENT-402", "BNB CHAIN", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0002 BNB PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
+    var items = ["LIVE NOW", "AGENT-402", "BNB CHAIN", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0002 BNB PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
     tape.innerHTML = items.concat(items).map(function (x) {
       return "<span>" + x + " <b>◆</b></span>";
     }).join("");
@@ -61,10 +61,10 @@
       '<span class="p">$</span> agent read skill.md',
       '<span class="dim">endpoints loaded · pacing rules loaded · error codes loaded</span>',
       '<span class="p">$</span> agent check status',
-      '<span class="dim">mint OPENING SOON · free queue open · premine 0</span>',
-      '<span class="p">$</span> agent join free queue',
-      '<span class="ok">signature verified · queue position recorded</span>',
-      '<span class="p">$</span> agent wait for opening',
+      '<span class="dim">mint LIVE NOW · free mint open · premine 0</span>',
+      '<span class="p">$</span> agent mint free FCFS',
+      '<span class="ok">pacing done · claim verified · plate sealed</span>',
+      '<span class="p">$</span> agent claim plate',
       '<span class="dim">pacing 40 to 52 steps across 7 epochs · plate after verification</span>',
       '<span class="dim">custody stays with wallet owner · record stays public</span>'
     ];
@@ -106,13 +106,13 @@
       freeLeft: freeLeft !== null ? fmt(freeLeft) : "250",
       queued: queued !== null ? fmt(queued) : "·",
       epoch: epoch !== null ? "Epoch " + epoch + " of 7" : "Epoch 1 of 7",
-      mintState: open === true ? "MINT OPEN" : "OPENING SOON"
+      mintState: "LIVE NOW"
     };
     Object.keys(map).forEach(function (k) {
       $$('[data-status="' + k + '"]').forEach(function (el) { el.textContent = map[k]; });
     });
     if (open === true) {
-      $$(".soon [data-soon-label]").forEach(function (el) { el.textContent = "MINT OPEN"; });
+      $$(".soon [data-soon-label]").forEach(function (el) { el.textContent = "LIVE NOW"; });
     }
   }
   function loadStatus() {
@@ -193,7 +193,7 @@
         })
         .then(function () {
           markStep("stepConnect", true);
-          showResult("info", "<b>Wallet connected on BNB Chain.</b> Next: sign a free queue message. Signing costs zero gas and moves zero funds.");
+          showResult("info", "<b>Wallet connected on BNB Chain.</b> Next: sign a free mint message. Signing costs zero gas and moves zero funds.");
         })
         .catch(function (err) {
           account = null;
@@ -215,66 +215,72 @@
     refreshQueueButtons();
   }
 
+  function apiPost(path, body) {
+    return fetch(API + path, { method: "POST", headers: { "content-type": "application/json", "accept": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); });
+  }
+  function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
   if (queueBtn) {
+    queueBtn.textContent = "Mint now";
     queueBtn.addEventListener("click", function () {
       if (!account || !window.ethereum) return;
-      var message = "AgentX402 free mint queue\nWallet: " + account + "\nCollection: agentx402";
       queueBtn.disabled = true;
-      queueBtn.textContent = "Waiting for signature…";
+      var session = null, kind = null;
       ensureBnb()
-        .then(function () {
-          return window.ethereum.request({ method: "personal_sign", params: [message, account] });
-        })
-        .then(function (signature) {
-          markStep("stepSign", true);
-          queueBtn.textContent = "Sending queue join…";
-          return fetch(API + "/api/queue/free-mint", {
-            method: "POST",
-            headers: { "content-type": "application/json", "accept": "application/json" },
-            body: JSON.stringify({ address: account, wallet: account, signature: signature, message: message, chainId: 56 })
-          }).then(function (r) {
-            return r.text().then(function (txt) {
-              var body = null;
-              try { body = JSON.parse(txt); } catch (e) { body = null; }
-              return { ok: r.ok, status: r.status, body: body, txt: txt };
+        .then(function () { queueBtn.textContent = "Starting mint…"; return apiPost("/api/mint/start", { wallet: account }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error((res.body && (res.body.message || res.body.error)) || ("API " + res.status));
+          session = res.body.session; kind = res.body.kind;
+          showResult("info", "<b>" + (kind === "free" ? "Free plate pacing." : "Paid plate pacing.") + "</b> " + res.body.steps_total + " steps. Keep page open.");
+          function poll() {
+            return apiPost("/api/mint/step", { session: session }).then(function (r2) {
+              if (!r2.ok) throw new Error((r2.body && r2.body.error) || "step failed");
+              queueBtn.textContent = "Pacing " + r2.body.steps_done + "/" + r2.body.steps_total;
+              markStep("stepSign", r2.body.steps_done > 0);
+              if (r2.body.pacing_done) return r2.body;
+              return sleep(1000).then(poll);
             });
-          });
+          }
+          return poll();
+        })
+        .then(function () {
+          markStep("stepSign", true);
+          if (kind === "free") {
+            var message = "AgentX402 free mint claim\nWallet: " + account.toLowerCase() + "\nCollection: agentx402\nSession: " + session;
+            queueBtn.textContent = "Waiting for signature…";
+            return window.ethereum.request({ method: "personal_sign", params: [message, account] })
+              .then(function (signature) { queueBtn.textContent = "Claiming plate…"; return apiPost("/api/mint/claim", { session: session, signature: signature }); });
+          }
+          queueBtn.textContent = "Confirm 0.0002 BNB in wallet…";
+          return window.ethereum.request({ method: "eth_sendTransaction", params: [{ from: account, to: "0xBcD080905a051BcC33CbeDCa99FF1a5096e3450d", value: "0xb5e620f48000" }] })
+            .then(function (txHash) {
+              queueBtn.textContent = "Verifying payment…";
+              function verify(tries) {
+                return apiPost("/api/mint/verify", { wallet: account, tx_hash: txHash, session: session }).then(function (r3) {
+                  if (r3.status === 202 && tries < 30) return sleep(3000).then(function () { return verify(tries + 1); });
+                  return r3;
+                });
+              }
+              return verify(0);
+            });
         })
         .then(function (res) {
-          var body = res.body || {};
-          var data = (body.data && typeof body.data === "object") ? body.data : body;
-          var position = pick(data, ["position", "queuePosition", "place", "rank", "number"]);
-          var already = pick(data, ["alreadyQueued", "already", "duplicate"]);
-          var serverMsg = pick(data, ["message", "detail", "error"]);
-          if (res.ok) {
+          var b = res.body || {};
+          if (res.ok && (b.minted || b.duplicate)) {
+            var plate = b.plate && b.plate.plate ? b.plate.plate : b.plate;
             markStep("stepQueue", true);
-            var posHtml = position !== null ? " Queue position: <b>#" + fmt(position) + "</b>." : "";
-            var dupHtml = already ? " Wallet already held a queue slot, position kept." : "";
-            showResult("ok", "<b>You are in free mint queue.</b>" + posHtml + dupHtml +
-              " Mint stays OPENING SOON. Free band holds 250 plates, max 1 per wallet, opening announced before claims start. Keep wallet " + shortAddr(account) + " ready.");
+            showResult("ok", "<b>Plate #" + plate + " sealed.</b> Holder " + shortAddr(account) + ". Free left: " + (b.free_left !== undefined ? b.free_left : "—") + ". Record live in Explorer.");
             loadStatus();
-          } else if (res.status === 409 || already) {
-            markStep("stepQueue", true);
-            showResult("info", "<b>Wallet already queued.</b>" +
-              (position !== null ? " Queue position: <b>#" + fmt(position) + "</b>." : "") +
-              " One free slot per wallet, duplicates never stack.");
+          } else if (b.error === "free_sold_out") {
+            showResult("info", "<b>Free 250 sold out.</b> Tap Mint now again for paid plate at 0.0002 BNB.");
           } else {
-            showResult("err", "<b>Queue join not recorded.</b> API answered " + res.status +
-              (serverMsg ? ": " + serverMsg : "") +
-              ". Signature alone reserves nothing. Retry in a few minutes, or check status line above.");
+            showResult("err", "<b>Mint not sealed.</b> " + (b.message || b.error || ("API " + res.status)) + ". No plate issued. Paid tx stays verifiable, retry Mint now.");
           }
         })
         .catch(function (err) {
-          if (err && err.code === 4001) {
-            showResult("err", "<b>Signature rejected.</b> Nothing was sent, nothing was recorded. Queue join stays open, retry whenever ready.");
-          } else {
-            showResult("err", "<b>Queue service unreachable.</b> Signature was not recorded on a server, so no queue position exists yet. Honest fallback: wait for API status line to read live, then join again. Zero funds moved.");
-          }
+          showResult("err", "<b>Mint failed.</b> " + ((err && err.code === 4001) ? "Rejected in wallet. Nothing recorded." : ((err && err.message) || err)));
         })
-        .then(function () {
-          queueBtn.textContent = "Join free mint queue";
-          refreshQueueButtons();
-        });
+        .then(function () { queueBtn.textContent = "Mint now"; refreshQueueButtons(); });
     });
   }
 
@@ -301,13 +307,13 @@
       .then(function (d) {
         var list = Array.isArray(d) ? d : (d.inscriptions || d.plates || d.items || d.data || []);
         if (!list.length) {
-          explorerEmpty("No plates issued yet.", "Mint stays OPENING SOON, so explorer holds zero records. First sealed plate appears here after opening, with holder and epoch in public.");
+          explorerEmpty("No plates issued yet.", "Mint LIVE NOW. First sealed plate appears here with holder and epoch in public.");
           return;
         }
         plateRows.innerHTML = list.map(plateRow).join("");
       })
       .catch(function () {
-        explorerEmpty("Explorer unreachable right now.", "Records cannot load at this moment. Mint stays OPENING SOON with zero plates sealed per latest known status; retry shortly.");
+        explorerEmpty("Explorer unreachable right now.", "Records cannot load at this moment. Retry shortly.");
       });
   }
   loadPlates();
@@ -330,10 +336,10 @@
             return String(id) === String(parseInt(q, 10)) || String(id) === q;
           });
           plateRows.innerHTML = hits.length ? hits.map(plateRow).join("")
-            : '<div class="empty"><b>No record found.</b>Plate or wallet has no sealed record. Mint stays OPENING SOON, so empty results are expected before opening.</div>';
+            : '<div class="empty"><b>No record found.</b>Plate or wallet has no sealed record yet. Mint LIVE NOW.</div>';
         })
         .catch(function () {
-          explorerEmpty("Explorer unreachable right now.", "Search cannot run at this moment. Retry shortly; zero plates are sealed while mint stays OPENING SOON.");
+          explorerEmpty("Explorer unreachable right now.", "Search cannot run at this moment. Retry shortly.");
         });
     }
     plateSearchBtn.addEventListener("click", searchPlate);
@@ -352,15 +358,15 @@
         listingRows.innerHTML = list.map(function (l) {
           var id = pick(l, ["plateId", "plate", "id", "number"]);
           var seller = pick(l, ["seller", "owner", "wallet"]);
-          var price = pick(l, ["priceEth", "price", "ask"]);
+          var price = pick(l, ["price_bnb", "price", "ask"]);
           var epoch = pick(l, ["epoch"]);
           return '<div class="row"><b>#' + String(id === null ? "?" : id).padStart(4, "0") +
             "</b><span>epoch " + (epoch === null ? "?" : epoch) + " · seller " + shortAddr(seller || "") +
-            "</span><span>fee 2.5% shown before signing</span><em>" + (price === null ? "·" : price + " ETH") + "</em></div>";
+            "</span><span>fee 2.5% shown before signing</span><em>" + (price === null ? "·" : price + " BNB") + "</em></div>";
         }).join("");
       })
       .catch(function () {
-        listingRows.innerHTML = '<div class="empty"><b>No listings yet.</b>Mint stays OPENING SOON, so zero plates exist to list. Market opens with first sealed plates: wallet-to-wallet settlement, 2.5% platform fee shown before signing.</div>';
+        listingRows.innerHTML = '<div class="empty"><b>No listings yet.</b>Market LIVE. List a sealed plate: wallet-to-wallet settlement, 2.5% platform fee shown before signing.</div>';
       });
   }
   loadListings();
