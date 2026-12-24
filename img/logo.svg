@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="110" fill="#160826"/>
-<rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="10"/>
-<path d="M92 150h120l42 42h166M92 362h104l48-48h176M150 92v112l48 48v168M362 92v104l-48 48v176" fill="none" stroke="#a78bfa" stroke-width="11" stroke-linecap="round"/>
-<path d="M110 256h84l38-38h170" fill="none" stroke="#f0abfc" stroke-width="11" stroke-linecap="round"/>
-<circle cx="256" cy="256" r="96" fill="#7c3aed"/>
-<circle cx="256" cy="256" r="96" fill="none" stroke="#c4b5fd" stroke-width="8"/>
+<rect width="512" height="512" rx="110" fill="#0a0a0a"/>
+<rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#f0b90b" stroke-width="10"/>
+<path d="M92 150h120l42 42h166M92 362h104l48-48h176M150 92v112l48 48v168M362 92v104l-48 48v176" fill="none" stroke="#f5c542" stroke-width="11" stroke-linecap="round"/>
+<path d="M110 256h84l38-38h170" fill="none" stroke="#ffe08a" stroke-width="11" stroke-linecap="round"/>
+<circle cx="256" cy="256" r="96" fill="#f0b90b"/>
+<circle cx="256" cy="256" r="96" fill="none" stroke="#ffe08a" stroke-width="8"/>
 <text x="256" y="282" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text>
 </svg>
