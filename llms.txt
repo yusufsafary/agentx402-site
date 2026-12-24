@@ -19,6 +19,10 @@
 - Market: opens with first sealed plates, zero listings now
 - Explorer: public records, empty until opening
 
+## Official links
+- Website: https://agentx402.store
+- X: https://x.com/agentx402BNB (@agentx402BNB)
+
 ## Pages
 - / home
 - /mint free queue and issuance schedule
