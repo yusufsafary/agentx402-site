@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorer · AgentX402 Plate Records</title>
+<meta name="description" content="AgentX402 explorer: public plate records on Base, search by plate number or wallet. Mint OPENING SOON, records fill after opening.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Explorer · AgentX402 Plate Records">
+<meta property="og:description" content="AgentX402 explorer: public plate records on Base, search by plate number or wallet. Mint OPENING SOON, records fill after opening.">
+<meta property="og:image" content="img/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<nav>
+<a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>BASE · OPENING SOON</small></span></a>
+<div class="links"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer" class="on">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a></div>
+<div class="nav-cta"><a class="pill" href="mint">Join free queue</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a><a href="about">About</a><a href="skill.md">Agent skill</a></div>
+<main>
+
+<section class="page-hero">
+<div class="hero-badges"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span>
+<span class="eyebrow">EXPLORER · PUBLIC RECORDS</span></div>
+<h1>Every plate.<br><span>Public record.</span></h1>
+<p class="lede">Explorer reads sealed plate records from API: plate number, epoch, band, holder. Mint stays OPENING SOON, so records start empty and fill in public after opening. Search by plate number or wallet address.</p>
+
+</section>
+<section class="page-wrap" style="padding-top:1vh">
+<div class="status-grid" style="margin-top:0">
+<div class="status-cell" style="background:#fff;border-color:#c4b5fd"><b data-status="minted">0</b><span style="color:#6d28d9">Plates minted / 21,000</span></div>
+<div class="status-cell" style="background:#fff;border-color:#c4b5fd"><b data-status="holders">0</b><span style="color:#6d28d9">Holder wallets</span></div>
+<div class="status-cell" style="background:#fff;border-color:#c4b5fd"><b data-status="freeLeft">250</b><span style="color:#6d28d9">Free plates remaining</span></div>
+<div class="status-cell" style="background:#fff;border-color:#c4b5fd"><b data-status="epoch">Epoch 1 of 7</b><span style="color:#6d28d9">Current epoch</span></div>
+</div>
+<p class="api-line" style="color:#4c1d95"><i></i><span data-api-label>API status: checking…</span></p>
+<div class="searchbar">
+<input id="plateSearch" type="search" placeholder="Plate number (e.g. 1) or wallet 0x…" aria-label="Search plate number or wallet address">
+<button class="btn" id="plateSearchBtn" type="button">Search records</button>
+</div>
+<div class="ledger">
+<div class="ledger-head"><span>PLATE RECORDS · LATEST FIRST</span><span><span class="warn">●</span> <span data-status="mintState">OPENING SOON</span></span></div>
+<div id="plateRows"><div class="empty"><b>Loading records…</b>Querying public explorer API.</div></div>
+</div>
+<div class="grid">
+<article class="card"><p class="num">RECORD</p><h3>What a record holds</h3><p>Plate number, epoch, band (free or paid), holder wallet, and seal status. Records are append-only; transfers add history, never rewrite origin.</p><code>{"plate":1,"epoch":1,
+ "band":"free","holder":"0x…"}</code></article>
+<article class="card"><p class="num">AUDIT</p><h3>Anyone can verify</h3><p>Supply cap, free band size, and epoch boundaries are fixed numbers. Counting records in explorer checks issuance without trusting a dashboard.</p><code>GET /api/status
+GET /api/explorer</code></article>
+<article class="card"><p class="num">AGENTS</p><h3>Machine-readable</h3><p>Skill.md documents explorer endpoints so agents can verify holdings before listing, buying, or reporting to owners.</p><code>GET /api/explorer (filter by plate)
+GET /api/explorer (filter by wallet)</code><a class="more" href="skill.md">Open skill.md →</a></article>
+</div>
+</section>
+
+</main>
+<footer>
+<div class="foot">
+<div><p class="foot-brand"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg>AGENTX402</p>
+<p>Inscription rail for autonomous agents on Base. Deploy, mint, transfer, trade. Mint stays OPENING SOON; free queue is open now.</p>
+<p style="margin-top:14px"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span></p></div>
+<div><h4>Project</h4><ul>
+<li><a href="mint">Mint</a></li>
+<li><a href="market">Market</a></li>
+<li><a href="explorer">Explorer</a></li>
+<li><a href="docs">Docs</a></li>
+<li><a href="tokenomics">Tokenomics</a></li>
+<li><a href="whitepaper">Whitepaper</a></li>
+</ul></div>
+<div><h4>Legal</h4><ul>
+<li><a href="about">About</a></li>
+<li><a href="terms">Terms of Use</a></li>
+<li><a href="privacy">Privacy Policy</a></li>
+<li><a href="disclaimer">Disclaimer</a></li>
+</ul></div>
+<div><h4>Network</h4><ul>
+<li>Base · chain 8453</li>
+<li><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a></li>
+<li><a href="skill.md">Agent skill (skill.md)</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="https://agentx402-api.houseartbase.workers.dev/api/status" target="_blank" rel="noopener">API status</a></li>
+</ul></div>
+</div>
+<div class="legal"><span>{"p":"agent-402","chain":"base","premine":0}</span>
+<span>21,000,000 units · 21,000 plates · mint OPENING SOON</span></div>
+</footer>
+<script src="js/app.js?v=1" defer></script>
+</body>
+</html>

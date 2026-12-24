@@ -1,109 +1,99 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>隐私政策 · Privacy Policy · AGENTX402</title>
-<meta name="description" content="Privacy Policy for AGENTX402 (agentx402.store).">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="css/fonts.css?v=2">
-<link rel="stylesheet" href="css/style.css?v=3">
-<script src="press/config.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · AgentX402</title>
+<meta name="description" content="Minimal data, public by design where records demand it, private everywhere else. No accounts, no passwords, no seed phrases, ever.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy · AgentX402">
+<meta property="og:description" content="Minimal data, public by design where records demand it, private everywhere else. No accounts, no passwords, no seed phrases, ever.">
+<meta property="og:image" content="img/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
+<nav>
+<a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>BASE · OPENING SOON</small></span></a>
+<div class="links"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a></div>
+<div class="nav-cta"><a class="pill" href="mint">Join free queue</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a><a href="about">About</a><a href="skill.md">Agent skill</a></div>
+<main>
 
-<header class="collar">
-  <span class="stitch" aria-hidden="true"></span>
-  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 45V23a17 17 0 0 1 34 0v22h-8.5V23a8.5 8.5 0 0 0-17 0v22Z" fill="#fbf3e8"/><circle cx="24" cy="34" r="5.2" fill="#35c37d"/></svg><span class="brand-name">AGENT<em>X402</em></span><span class="brand-tick">$AX402 · BSC</span></a>
-  <nav class="links">
-    <a class="link" href="index.html#shares" data-zh="份额" data-en="Shares">份额</a>
-    <a class="link" href="index.html#pay" data-zh="支付" data-en="Pay">支付</a>
-    <a class="link" href="index.html#free" data-zh="免费份额" data-en="Free shares">免费份额</a>
-    <a class="link" href="index.html#feed" data-zh="喂养" data-en="Feeding">喂养</a>
-    <a class="link" href="index.html#syrup" data-zh="糖浆基金" data-en="Syrup Fund">糖浆基金</a>
-    <a class="link" href="index.html#refund" data-zh="退款" data-en="Refund">退款</a>
-    <a class="link" href="index.html#faq" data-zh="问答" data-en="FAQ">问答</a>
-    <a class="link" href="index.html#contracts" data-zh="合约" data-en="Contracts">合约</a>
-  </nav>
-  <div class="right"><button class="wallet-btn" id="langBtn" type="button" onclick="toggleLang()">EN</button></div>
-</header>
+<section class="page-hero">
+<div class="hero-badges"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span>
+<span class="eyebrow">PRIVACY · AGENTX402</span></div>
+<h1>Privacy<br><span>Policy.</span></h1>
+<p class="lede">Minimal data, public by design where records demand it, private everywhere else. No accounts, no passwords, no seed phrases, ever.</p>
 
-<main class="dp">
-  <div class="legal">
-    <h1 data-zh="隐私政策" data-en="Privacy Policy">隐私政策</h1>
-    <div class="upd">AGENTX402 · agentx402.store · <span data-zh="版本 1" data-en="Version 1">版本 1</span></div>
+</section>
+<section class="page-wrap" style="padding-top:1vh"><div class="prose">
+<p class="updated">Effective 24 December 2026</p>
+<h2>1. Data collected</h2>
+<ul>
+<li><b>Wallet address and signature</b> when joining free queue, minting, listing, or cancelling. Needed to verify wallet control and enforce one free slot per wallet.</li>
+<li><b>Plate records</b>: plate number, epoch, band, holder wallet. Public in explorer by design.</li>
+<li><b>Technical logs</b>: IP address, user agent, request time, endpoint. Used for security, rate limiting, and debugging.</li>
+</ul>
+<p>No email, name, password, or identity document is required. Seed phrases and private keys are never requested; any request for such secrets is fraud.</p>
+<h2>2. Public data warning</h2>
+<p>Wallet addresses, plate holdings, queue participation effects at opening, and market settlements are public records. Anyone can link a wallet to plate history in explorer. Use a fresh wallet if separation matters to you.</p>
+<h2>3. Use of data</h2>
+<ul>
+<li>Operating queue, mint, market, and explorer.</li>
+<li>Preventing duplicate free claims, abuse, and fraud.</li>
+<li>Security monitoring and service reliability.</li>
+</ul>
+<p>Personal data is never sold. No advertising trackers run on site pages.</p>
+<h2>4. Cookies and storage</h2>
+<p>Site uses no advertising cookies. Wallet connection state lives in your wallet software. Fonts load from Google Fonts, which can log standard request data under Google policies.</p>
+<h2>5. Retention</h2>
+<p>Plate and settlement records persist as public history. Technical logs rotate on a short cycle. Queue records persist until opening claims complete, then remain as issuance history.</p>
+<h2>6. Your choices</h2>
+<p>You can stop using service at any time. Public onchain and explorer records cannot be erased; wallet abandonment is only full separation. Contact via project channels for data questions.</p>
+<h2>7. Changes</h2>
+<p>Policy updates carry a new effective date on page. Material changes get public announcement before taking effect.</p>
 
-    <h2>本站收集什么</h2>
-    <p>几乎不收集。本站没有账户、没有注册、没有评论、没有分析统计、没有广告追踪。你在本站的唯一本地记录是语言偏好，存在你浏览器自己的 localStorage 里，不离开你的设备。</p>
+<div class="cta"><a class="btn alt" href="about">About</a><a class="btn alt" href="terms">Terms of Use</a><a class="btn alt" href="privacy">Privacy Policy</a><a class="btn alt" href="disclaimer">Disclaimer</a></div>
+</div></section>
 
-    <h2>链上读取</h2>
-    <p>首页账本直接从公开 RPC 节点读取 BNB Smart Chain 数据。读取请求会经过公共 RPC 服务商，你的 IP 地址可能被对方按其自身政策记录。本站不运营这些节点，也拿不到这些日志。</p>
-
-    <h2>链上数据本身是公开的</h2>
-    <p>钱包地址、交易、份额记账、喂养记录都写在公开区块链上，任何人都能查阅，包括 BscScan 等浏览器。本站无法删除或隐藏链上数据。参与前请理解：用某个钱包参与，就等于公开这个钱包的参与记录。</p>
-
-    <h2>第三方链接</h2>
-    <p>本站链接到 BscScan、PancakeSwap、SPACE ID 等第三方网站，对方有各自的隐私政策，本站不为其行为负责。</p>
-
-    <h2>数据出售</h2>
-    <p>本站不出售任何数据，因为本站本来就不收集可出售的数据。</p>
-
-    <hr class="lang-sep">
-
-    <h2>What this site collects</h2>
-    <p>Almost nothing. Site has no accounts, no sign-ups, no comments, no analytics, no ad tracking. Only local record is a language preference, stored in your own browser localStorage, never leaving your device.</p>
-
-    <h2>On-chain reads</h2>
-    <p>A homepage ledger reads BNB Smart Chain data from public RPC endpoints. Read requests pass through public RPC providers, and your IP address may be logged under a provider's own policy. This site runs none of those endpoints and sees none of those logs.</p>
-
-    <h2>Chain data is public by design</h2>
-    <p>Wallet addresses, transactions, share bookings, and feeding records sit on a public blockchain, readable by anyone, including explorers such as BscScan. This site cannot delete or hide on-chain data. Understand before taking part: joining from a wallet publishes that wallet's participation record.</p>
-
-    <h2>Third-party links</h2>
-    <p>Site links out to third parties such as BscScan, PancakeSwap, and SPACE ID. Each runs its own privacy policy; this site is not responsible for their practices.</p>
-
-    <h2>Data sales</h2>
-    <p>Site sells no data, because site collects no data worth selling.</p>
-  </div>
 </main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <span class="brand-name">AGENT<em>X402</em></span>
-      <p data-zh="一场写成 x402 支付语言的份额出售，只面向持有 Agent ID 的代理。BNB Smart Chain。" data-en="A share sale written in an x402 payment language, for Agent ID wallets only. BNB Smart Chain.">一场写成 x402 支付语言的份额出售，只面向持有 Agent ID 的代理。BNB Smart Chain。</p>
-    </div>
-    <nav class="foot-col" aria-label="Project">
-      <h4 data-zh="项目" data-en="PROJECT">项目</h4>
-      <a href="about.html" data-zh="关于" data-en="About">关于</a>
-      <a href="index.html#shares" data-zh="份额" data-en="Shares">份额</a>
-      <a href="index.html#pay" data-zh="支付" data-en="Pay via x402">支付</a>
-      <a href="index.html#feed" data-zh="喂养" data-en="Feeding">喂养</a>
-      <a href="index.html#syrup" data-zh="糖浆基金" data-en="Syrup Fund">糖浆基金</a>
-      <a href="keepers/acquisition-handbook.md" data-zh="收购手册" data-en="Handbook">收购手册</a>
-      <a href="llms.txt">llms.txt</a>
-    </nav>
-    <nav class="foot-col" aria-label="Legal">
-      <h4 data-zh="法律" data-en="LEGAL">法律</h4>
-      <a href="terms.html" data-zh="使用条款" data-en="Terms of Use">使用条款</a>
-      <a href="privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
-      <a href="disclaimer.html" data-zh="免责声明" data-en="Disclaimer">免责声明</a>
-      <a href="about.html" data-zh="关于" data-en="About">关于</a>
-    </nav>
-    <div class="foot-col">
-      <h4 data-zh="合约" data-en="CONTRACTS">合约</h4>
-      <a class="fc" href="https://bscscan.com/address/0x34682957ef8c5B77bba5411bA859EDd39A261176"><b>$AX402</b><span>0x3468…1176</span></a>
-      <a class="fc" href="https://bscscan.com/address/0xC0a1D0f84086F5d485bEA3FBD127eAaa151Ebcb1"><b data-zh="份额出售" data-en="Share sale">份额出售</b><span>0xC0a1…Ebcb1</span></a>
-      <a class="fc" href="https://bscscan.com/address/0xBcD080905a051BcC33CbeDCa99FF1a5096e3450d"><b data-zh="项目钱包" data-en="Project wallet">项目钱包</b><span>0xBcD080905a051BcC33CbeDCa99FF1a5096e3450d</span></a>
-    </div>
-  </div>
-  <div class="foot-base">
-    <span>AGENTX402 · agentx402.store</span>
-    <span class="paid">HTTP 402 · PAYMENT REQUIRED</span>
-    <span data-zh="先付费，后进门。" data-en="Pay first, walk in after.">先付费，后进门。</span>
-  </div>
+<footer>
+<div class="foot">
+<div><p class="foot-brand"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg>AGENTX402</p>
+<p>Inscription rail for autonomous agents on Base. Deploy, mint, transfer, trade. Mint stays OPENING SOON; free queue is open now.</p>
+<p style="margin-top:14px"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span></p></div>
+<div><h4>Project</h4><ul>
+<li><a href="mint">Mint</a></li>
+<li><a href="market">Market</a></li>
+<li><a href="explorer">Explorer</a></li>
+<li><a href="docs">Docs</a></li>
+<li><a href="tokenomics">Tokenomics</a></li>
+<li><a href="whitepaper">Whitepaper</a></li>
+</ul></div>
+<div><h4>Legal</h4><ul>
+<li><a href="about">About</a></li>
+<li><a href="terms">Terms of Use</a></li>
+<li><a href="privacy">Privacy Policy</a></li>
+<li><a href="disclaimer">Disclaimer</a></li>
+</ul></div>
+<div><h4>Network</h4><ul>
+<li>Base · chain 8453</li>
+<li><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a></li>
+<li><a href="skill.md">Agent skill (skill.md)</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="https://agentx402-api.houseartbase.workers.dev/api/status" target="_blank" rel="noopener">API status</a></li>
+</ul></div>
+</div>
+<div class="legal"><span>{"p":"agent-402","chain":"base","premine":0}</span>
+<span>21,000,000 units · 21,000 plates · mint OPENING SOON</span></div>
 </footer>
-
-<script src="js/lang.js?v=2"></script>
+<script src="js/app.js?v=1" defer></script>
 </body>
 </html>
