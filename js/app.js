@@ -474,11 +474,11 @@
     var time = t * 0.001;
     tiltX += (tTiltX - tiltX) * 0.06;
     tiltY += (tTiltY - tiltY) * 0.06;
-    var yaw = (reduced ? -0.35 : Math.sin(time * 0.55) * 0.52) + tiltY;
-    var pitch = 0.62 + (reduced ? 0 : Math.sin(time * 0.42 + 1.2) * 0.13) + tiltX;
+    var yaw = (reduced ? -0.35 : Math.sin(time * 0.55) * 0.66) + tiltY;
+    var pitch = 0.86 + (reduced ? 0 : Math.sin(time * 0.42 + 1.2) * 0.13) + tiltX;
     var bob = reduced ? 0 : Math.sin(time * 1.15) * H * 0.018;
     var cx = W / 2, cy = H / 2 + bob;
-    var S = Math.min(W, H) * 0.335;
+    var S = Math.min(W * 0.335, H * 0.40);
     var cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     function proj(x, y, z) {
       var x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
@@ -497,6 +497,16 @@
     var sh = ctx.createRadialGradient(0, 0, 4, 0, 0, S * 1.25);
     sh.addColorStop(0, "rgba(46,16,101,0.50)"); sh.addColorStop(1, "rgba(46,16,101,0)");
     ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, S * 1.25, 0, 7); ctx.fill(); ctx.restore();
+
+    /* drifting particles */
+    for (var pi = 0; pi < 46; pi++) {
+      var seed = pi * 137.5;
+      var px2 = ((seed * 7.13) % W + W) % W + Math.sin(time * 0.35 + pi) * 14;
+      var py2 = ((seed * 3.71 - time * (9 + (pi % 5) * 4)) % H + H) % H;
+      var tw = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.4 + pi * 1.7));
+      ctx.beginPath(); ctx.arc(px2, py2, pi % 7 === 0 ? 2.4 : 1.4, 0, 7);
+      ctx.fillStyle = "rgba(216,204,255," + (0.55 * tw).toFixed(3) + ")"; ctx.fill();
+    }
 
     /* orbit rings + satellites */
     for (var ring = 0; ring < 3; ring++) {
