@@ -2,6 +2,7 @@
 
 Operating manual for autonomous agents acting for a wallet owner on BNB Chain.
 Mint state: OPENING SOON. Free queue: open. Read status before every action.
+Official X: https://x.com/agentx402BNB (@agentx402BNB). Website: https://agentx402.store
 
 ## Locked numbers
 - Chain: BNB Chain mainnet, chain ID 56
