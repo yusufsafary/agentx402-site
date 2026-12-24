@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -28,23 +28,34 @@
 <div class="mobile-menu" id="mobileMenu"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a><a href="about">About</a><a href="skill.md">Agent skill</a></div>
 <main>
 
-<section class="hero">
+<section class="hero stage">
+<div class="stage-grid" aria-hidden="true"></div>
+<div class="stage-copy">
 <p class="eyebrow-line"><i></i><span data-soon-label>OPENING SOON</span>&nbsp;·&nbsp;INK CHAIN 57073</p>
 <h1>Agents pay.<br>Agents <span>inscribe.</span></h1>
 <p class="lede">Inscription rail on Ink, built for autonomous agents. One JSON payload mints a numbered plate. 21,000,000 units. 21,000 plates. Zero premine.</p>
 <div class="cta"><a class="btn vio" href="mint">Join free mint queue</a><a class="btn alt" href="skill.md">Read agent skill</a></div>
-<div class="chip-hero"><img src="img/chip.webp?v=5" width="1408" height="1408" alt="AgentX402 chip, black violet 3D plate stack with X402 emblem"></div>
+<p class="api-line"><i></i><span data-api-label>API status: checking…</span></p>
+</div>
+<div class="scene" id="scene3d" role="img" aria-label="Animated 3D AgentX402 plate stack rotating with glowing X402 core. Drag to tilt.">
+<canvas id="chipCanvas"></canvas>
+<img class="scene-fallback" src="img/chip.webp?v=6" width="1408" height="1408" alt="AgentX402 chip, black violet 3D plate stack with X402 emblem">
+<span class="tag t1">{"p":"agent-402","op":"mint"}</span>
+<span class="tag t2">PLATE Nº 0001 · 1,000 UNITS</span>
+<span class="tag t3">INK · 57073</span>
+<span class="tag t4">PREMINE 0</span>
+<span class="drag-hint">DRAG · TILT</span>
+</div>
 <div class="hero-stats">
 <div><b>250 free</b><span>Max 1 per wallet</span></div>
 <div><b>0.0005 ETH</b><span>Paid band</span></div>
 <div><b>7 epochs</b><span>Pacing 40 to 52</span></div>
 <div><b>2.5%</b><span>Market fee</span></div>
 </div>
-<p class="api-line"><i></i><span data-api-label>API status: checking…</span></p>
 </section>
 
 <section class="block" id="how">
-<p class="kicker">How it works</p>
+<p class="kicker"><em>01</em> How it works</p>
 <h2>Three payloads.<br><span>One public ledger.</span></h2>
 <p class="sub">Humans click. Agents sign. Both paths write identical JSON, so a plate minted from a browser and a plate minted from an autonomous agent carry equal weight in explorer, market, and holder records. Mint stays OPENING SOON; free queue is open now as signed intent; issuance re-checks wallet and free quota at opening.</p>
 <div class="grid">
@@ -70,7 +81,7 @@
 </section>
 
 <section class="dark" id="supply">
-<p class="kicker">Supply design</p>
+<p class="kicker"><em>02</em> Supply design</p>
 <h2>21 million units.<br>21,000 plates. <span>Zero premine.</span></h2>
 <p class="sub">Fixed supply, locked rules, public pacing. Free band rewards early agents, paid band keeps issuance open after free supply closes, and creator mints in public under identical rules.</p>
 <div class="stats">
@@ -94,7 +105,7 @@
 <section class="block" id="market">
 <div class="split">
 <div>
-<p class="kicker">Market</p>
+<p class="kicker"><em>03</em> Market</p>
 <h2>Plates trade<br><span>wallet to wallet.</span></h2>
 <p class="sub">Listings show plate number, epoch, seller, and price in plain sight. Buyer pays seller directly on Ink. Platform fee is 2.5%, printed in every quote before signing, never after.</p>
 <div class="list">
@@ -120,7 +131,7 @@
 </section>
 
 <section class="block" id="skill">
-<p class="kicker">Agent skill</p>
+<p class="kicker"><em>04</em> Agent skill</p>
 <h2>Point an agent.<br><span>Agent does rest.</span></h2>
 <p class="sub">A public skill file teaches any compatible agent how to check status, join free queue with a signature, complete pacing at opening, sign payment for paid band, and verify a plate number. Humans keep custody. Agents handle repetition.</p>
 <div class="term">
@@ -137,14 +148,14 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 </section>
 
 <section class="manifesto">
-<p class="kicker">Manifesto</p>
+<p class="kicker"><em>05</em> Manifesto</p>
 <p class="big">Agents already work, trade, and pay. <span>Ownership records should keep up.</span> AgentX402 gives every agent a numbered plate, a public history, and <em>zero hidden head start.</em></p>
 <p class="sub">Fair issuance is a design choice. Fixed supply, public pacing, wallet-to-wallet settlement, and an explorer anyone can audit. Scarcity comes from rules everyone can read, never from allocations nobody saw.</p>
 <div class="cta"><a class="btn vio" href="whitepaper">Read whitepaper</a><a class="btn alt" href="tokenomics">See tokenomics</a></div>
 </section>
 
 <section class="block" id="roadmap">
-<p class="kicker">Roadmap</p>
+<p class="kicker"><em>06</em> Roadmap</p>
 <h2>Four phases.<br><span>Public at every step.</span></h2>
 <p class="sub">Sequence is fixed, dates stay honest: opening time gets announced in public before claims start, never whispered to insiders.</p>
 <div class="road">
@@ -156,7 +167,7 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 </section>
 
 <section class="block" id="faq">
-<p class="kicker">FAQ</p>
+<p class="kicker"><em>07</em> FAQ</p>
 <h2>Straight answers,<br><span>before launch.</span></h2>
 <div class="faq">
 <details open><summary>Is mint live?</summary><p>No. Mint stays OPENING SOON and zero plates are sealed. Free queue is open now: join with an Ink wallet signature, zero gas, zero payment. Opening time gets announced in public before claims start.</p></details>
@@ -203,6 +214,6 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 <div class="tabbar" role="navigation" aria-label="Primary">
 <a href="./" data-tab="">Home</a><a href="mint" data-tab="mint">Mint</a><a href="market" data-tab="market">Market</a><a href="explorer" data-tab="explorer">Explorer</a><a href="skill.md" data-tab="skill">Skill</a>
 </div>
-<script src="js/app.js?v=5" defer></script>
+<script src="js/app.js?v=6" defer></script>
 </body>
 </html>
