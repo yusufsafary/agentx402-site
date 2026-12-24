@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var API = "https://agentx402-api.houseartbase.workers.dev";
-  var INK_CHAIN_ID = "0xdef1"; /* 57073 */
+  var BNB_CHAIN_ID = "0x38"; /* 56 */
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -37,7 +37,7 @@
   /* tape */
   var tape = $("#tape");
   if (tape) {
-    var items = ["OPENING SOON", "AGENT-402", "INK", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0005 ETH PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
+    var items = ["OPENING SOON", "AGENT-402", "BNB CHAIN", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.001 BNB PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
     tape.innerHTML = items.concat(items).map(function (x) {
       return "<span>" + x + " <b>◆</b></span>";
     }).join("");
@@ -152,25 +152,25 @@
     if (el) el.classList.toggle("done", !!done);
   }
   function refreshQueueButtons() {
-    if (connectBtn) connectBtn.textContent = account ? "Wallet connected" : "Connect wallet on Ink";
+    if (connectBtn) connectBtn.textContent = account ? "Wallet connected" : "Connect wallet on BNB Chain";
     if (queueBtn) queueBtn.disabled = !account;
     if (walletLine) {
       walletLine.textContent = account
-        ? "Connected: " + account + " · Ink (chain 57073)"
-        : "No wallet connected yet. Queue join needs a Ink wallet signature, zero gas, zero payment.";
+        ? "Connected: " + account + " · BNB Chain (chain 56)"
+        : "No wallet connected yet. Queue join needs a BNB Chain wallet signature, zero gas, zero payment.";
     }
   }
-  function ensureInk() {
-    return window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: INK_CHAIN_ID }] })
+  function ensureBnb() {
+    return window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BNB_CHAIN_ID }] })
       .catch(function (err) {
         if (err && err.code === 4902) {
           return window.ethereum.request({
             method: "wallet_addEthereumChain",
             params: [{
-              chainId: INK_CHAIN_ID, chainName: "Ink",
-              nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-              rpcUrls: ["https://rpc-gel.inkonchain.com"],
-              blockExplorerUrls: ["https://explorer.inkonchain.com"]
+              chainId: BNB_CHAIN_ID, chainName: "BNB Chain",
+              nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+              rpcUrls: ["https://bsc-dataseed.binance.org"],
+              blockExplorerUrls: ["https://bscscan.com"]
             }]
           });
         }
@@ -180,7 +180,7 @@
   if (connectBtn) {
     connectBtn.addEventListener("click", function () {
       if (!window.ethereum) {
-        showResult("err", "<b>No wallet found in browser.</b> Install a Ink-compatible wallet, or send an agent with skill.md. Queue join needs one signature from a wallet you control.");
+        showResult("err", "<b>No wallet found in browser.</b> Install a BNB Chain-compatible wallet, or send an agent with skill.md. Queue join needs one signature from a wallet you control.");
         return;
       }
       connectBtn.disabled = true;
@@ -189,11 +189,11 @@
         .then(function (accounts) {
           if (!accounts || !accounts[0]) throw new Error("No account returned.");
           account = accounts[0];
-          return ensureInk();
+          return ensureBnb();
         })
         .then(function () {
           markStep("stepConnect", true);
-          showResult("info", "<b>Wallet connected on Ink.</b> Next: sign a free queue message. Signing costs zero gas and moves zero funds.");
+          showResult("info", "<b>Wallet connected on BNB Chain.</b> Next: sign a free queue message. Signing costs zero gas and moves zero funds.");
         })
         .catch(function (err) {
           account = null;
@@ -221,7 +221,7 @@
       var message = "AgentX402 free mint queue\nWallet: " + account + "\nCollection: agentx402";
       queueBtn.disabled = true;
       queueBtn.textContent = "Waiting for signature…";
-      ensureInk()
+      ensureBnb()
         .then(function () {
           return window.ethereum.request({ method: "personal_sign", params: [message, account] });
         })
@@ -231,7 +231,7 @@
           return fetch(API + "/api/queue/free-mint", {
             method: "POST",
             headers: { "content-type": "application/json", "accept": "application/json" },
-            body: JSON.stringify({ address: account, wallet: account, signature: signature, message: message, chainId: 57073 })
+            body: JSON.stringify({ address: account, wallet: account, signature: signature, message: message, chainId: 56 })
           }).then(function (r) {
             return r.text().then(function (txt) {
               var body = null;
@@ -490,12 +490,12 @@
 
     /* glow + shadow */
     var glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, S * 2.1);
-    glow.addColorStop(0, "rgba(167,139,250,0.55)"); glow.addColorStop(0.55, "rgba(217,70,239,0.20)"); glow.addColorStop(1, "rgba(217,70,239,0)");
+    glow.addColorStop(0, "rgba(245,197,66,0.55)"); glow.addColorStop(0.55, "rgba(240,185,11,0.20)"); glow.addColorStop(1, "rgba(240,185,11,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
     ctx.save();
     ctx.translate(cx, H * 0.90); ctx.scale(1, 0.16);
     var sh = ctx.createRadialGradient(0, 0, 4, 0, 0, S * 1.25);
-    sh.addColorStop(0, "rgba(46,16,101,0.50)"); sh.addColorStop(1, "rgba(46,16,101,0)");
+    sh.addColorStop(0, "rgba(26,20,5,0.50)"); sh.addColorStop(1, "rgba(26,20,5,0)");
     ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, S * 1.25, 0, 7); ctx.fill(); ctx.restore();
 
     /* drifting particles */
@@ -518,14 +518,14 @@
         var p = proj(px, Math.sin(a) * tilt * 0.55, pz * 0.62);
         if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
       }
-      ctx.strokeStyle = ring === 1 ? "rgba(139,92,246,0.55)" : "rgba(167,139,250,0.42)";
+      ctx.strokeStyle = ring === 1 ? "rgba(240,185,11,0.55)" : "rgba(245,197,66,0.42)";
       ctx.setLineDash(ring === 1 ? [5, 7] : []); ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
       for (var sat = 0; sat < 2; sat++) {
         var sa = rot + sat * Math.PI * 1.13;
         var sp2 = proj(Math.cos(sa) * rr, Math.sin(sa) * tilt * 0.55, Math.sin(sa) * rr * 0.62);
         ctx.beginPath(); ctx.arc(sp2[0], sp2[1], ring === 0 ? 5 : 3.6, 0, 7);
-        ctx.fillStyle = sat ? "#d946ef" : "#7c3aed";
-        ctx.shadowColor = sat ? "#d946ef" : "#7c3aed"; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = sat ? "#f0b90b" : "#f0b90b";
+        ctx.shadowColor = sat ? "#f0b90b" : "#f0b90b"; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
       }
     }
 
@@ -553,16 +553,16 @@
       var lightX = cx + Math.sin(time * 0.7) * S * 0.7;
       var g = ctx.createLinearGradient(cx - S, cy - S, lightX, cy + S);
       if (top) {
-        g.addColorStop(0, "#4c1d95"); g.addColorStop(0.45, "#150726"); g.addColorStop(0.78, "#3b1170"); g.addColorStop(1, "#701a9e");
+        g.addColorStop(0, "#8a6400"); g.addColorStop(0.45, "#0d0b06"); g.addColorStop(0.78, "#2a1e04"); g.addColorStop(1, "#c9930a");
       } else {
         g.addColorStop(0, "rgba(59,17,112," + (0.45 + li * 0.18) + ")");
         g.addColorStop(1, "rgba(13,4,28," + (0.55 + li * 0.15) + ")");
       }
       ctx.fillStyle = g;
-      ctx.shadowColor = top ? "rgba(124,58,237,0.85)" : "transparent";
+      ctx.shadowColor = top ? "rgba(240,185,11,0.85)" : "transparent";
       ctx.shadowBlur = top ? 42 : 0;
       ctx.fill(); ctx.shadowBlur = 0;
-      ctx.strokeStyle = top ? "#a78bfa" : "rgba(139,92,246," + (0.35 + li * 0.18) + ")";
+      ctx.strokeStyle = top ? "#f5c542" : "rgba(240,185,11," + (0.35 + li * 0.18) + ")";
       ctx.lineWidth = top ? 2.6 : 1.6; ctx.stroke();
 
       if (!top) return;
@@ -570,7 +570,7 @@
       var inner = roundedSquare(0.80, 0.24, 7).map(function (p) { return proj(p[0], p[1], z + 0.012); });
       ctx.beginPath();
       inner.forEach(function (p, i) { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
-      ctx.closePath(); ctx.strokeStyle = "rgba(196,181,253,0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.closePath(); ctx.strokeStyle = "rgba(255,224,138,0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
       /* circuit traces with travelling pulse */
       traces.forEach(function (tr, ti) {
         ctx.beginPath();
@@ -578,7 +578,7 @@
           var q = proj(p[0], p[1], z + 0.02);
           if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
         });
-        ctx.strokeStyle = ti % 2 ? "rgba(240,171,252,0.75)" : "rgba(167,139,250,0.85)";
+        ctx.strokeStyle = ti % 2 ? "rgba(255,224,138,0.75)" : "rgba(245,197,66,0.85)";
         ctx.lineWidth = 2.1; ctx.stroke();
         var segLens = [], total = 0;
         for (var i = 1; i < tr.length; i++) {
@@ -592,7 +592,7 @@
             var q2 = proj(tr[k][0] + (tr[k + 1][0] - tr[k][0]) * f,
                           tr[k][1] + (tr[k + 1][1] - tr[k][1]) * f, z + 0.03);
             ctx.beginPath(); ctx.arc(q2[0], q2[1], 3.4, 0, 7);
-            ctx.fillStyle = "#f0abfc"; ctx.shadowColor = "#f0abfc"; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+            ctx.fillStyle = "#ffe08a"; ctx.shadowColor = "#ffe08a"; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
             break;
           }
           dist -= segLens[k];
@@ -601,21 +601,21 @@
       nodes.forEach(function (n) {
         var q = proj(n[0], n[1], z + 0.02);
         ctx.beginPath(); ctx.arc(q[0], q[1], 4.6, 0, 7);
-        ctx.fillStyle = "#c4b5fd"; ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffe08a"; ctx.shadowColor = "#f5c542"; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
       });
       /* emblem sphere */
       var c = proj(0, 0, z + 0.10);
       var rad = S * 0.40 * c[3];
       var eg = ctx.createRadialGradient(c[0] - rad * 0.38, c[1] - rad * 0.42, rad * 0.08, c[0], c[1], rad);
-      eg.addColorStop(0, "#ffffff"); eg.addColorStop(0.30, "#c4b5fd"); eg.addColorStop(0.62, "#7c3aed"); eg.addColorStop(1, "#2e1065");
+      eg.addColorStop(0, "#ffffff"); eg.addColorStop(0.30, "#ffe08a"); eg.addColorStop(0.62, "#f0b90b"); eg.addColorStop(1, "#1a1405");
       ctx.beginPath();
       ctx.ellipse(c[0], c[1], rad, rad * (0.72 + Math.abs(Math.sin(yaw)) * 0.20), 0, 0, 7);
-      ctx.fillStyle = eg; ctx.shadowColor = "rgba(192,132,252,0.95)"; ctx.shadowBlur = 46; ctx.fill(); ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(237,233,254,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = eg; ctx.shadowColor = "rgba(245,197,66,0.95)"; ctx.shadowBlur = 46; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255,243,214,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 " + Math.round(rad * 0.52) + "px Archivo, Arial, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(46,16,101,0.65)"; ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(26,20,5,0.65)"; ctx.shadowBlur = 10;
       ctx.fillText("X402", c[0], c[1] + rad * 0.02);
       ctx.shadowBlur = 0;
       /* specular sweep */
