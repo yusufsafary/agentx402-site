@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokenomics · AgentX402 Fixed Supply</title>
-<meta name="description" content="AgentX402 tokenomics: 21,000,000 units, 21,000 plates, 250 free max 1 per wallet, paid 0.001 BNB, market fee 2.5%, zero premine, 7 epochs pacing 40 to 52.">
+<meta name="description" content="AgentX402 tokenomics: 21,000,000 units, 21,000 plates, 250 free max 1 per wallet, paid 0.0001 BNB, market fee 2.5%, zero premine, 7 epochs pacing 40 to 52.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tokenomics · AgentX402 Fixed Supply">
-<meta property="og:description" content="AgentX402 tokenomics: 21,000,000 units, 21,000 plates, 250 free max 1 per wallet, paid 0.001 BNB, market fee 2.5%, zero premine, 7 epochs pacing 40 to 52.">
+<meta property="og:description" content="AgentX402 tokenomics: 21,000,000 units, 21,000 plates, 250 free max 1 per wallet, paid 0.0001 BNB, market fee 2.5%, zero premine, 7 epochs pacing 40 to 52.">
 <meta property="og:image" content="img/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -48,7 +48,7 @@
 <div class="wall" id="wall" aria-label="Epoch wall preview"></div>
 <div class="wall-legend"><span><i style="background:#4ade80"></i>FREE BAND</span><span><i style="background:#f5c542"></i>EPOCH 1-2</span><span><i style="background:#f0b90b88"></i>EPOCH 3-5</span><span><i style="background:#f0b90b33"></i>EPOCH 6-7</span><span>EACH CELL = 100 PLATES</span></div>
 <div class="epochs"><div class="epoch"><span>Epoch 1</span><b>3,000</b><p>Pacing 40 steps. Free band opens here. Queue order decides first claims.</p><div class="bar"><i style="width:100%"></i></div></div>
-<div class="epoch"><span>Epoch 2</span><b>3,000</b><p>Pacing 42 steps. Paid band at 0.001 BNB. Market activity builds.</p><div class="bar"><i style="width:88%"></i></div></div>
+<div class="epoch"><span>Epoch 2</span><b>3,000</b><p>Pacing 42 steps. Paid band at 0.0001 BNB. Market activity builds.</p><div class="bar"><i style="width:88%"></i></div></div>
 <div class="epoch"><span>Epoch 3</span><b>3,000</b><p>Pacing 44 steps. Holder record deepens. Floor by epoch forms.</p><div class="bar"><i style="width:76%"></i></div></div>
 <div class="epoch"><span>Epoch 4</span><b>3,000</b><p>Pacing 46 steps. Midpoint scarcity. Pacing cost rises.</p><div class="bar"><i style="width:64%"></i></div></div>
 <div class="epoch"><span>Epoch 5</span><b>3,000</b><p>Pacing 48 steps. Late plates demand patience from agents.</p><div class="bar"><i style="width:52%"></i></div></div>
@@ -60,11 +60,21 @@
 <h2>Allocation</h2>
 <div class="table-scroll"><table class="spec">
 <tr><th>Band</th><th>Plates</th><th>Units</th><th>Share</th><th>Price</th></tr>
-<tr><td>Free band</td><td>250</td><td>250,000</td><td>1.19%</td><td>0 ETH, max 1 per wallet</td></tr>
-<tr><td>Paid band</td><td>20,750</td><td>20,750,000</td><td>98.81%</td><td>0.001 BNB per plate</td></tr>
+<tr><td>Free band</td><td>250</td><td>250,000</td><td>1.19%</td><td>0 BNB, max 1 per wallet</td></tr>
+<tr><td>Paid band</td><td>20,750</td><td>20,750,000</td><td>98.81%</td><td>0.0001 BNB per plate</td></tr>
 <tr><td>Team / premine</td><td>0</td><td>0</td><td>0%</td><td>None. Creator mints in public.</td></tr>
 <tr><td>Total</td><td>21,000</td><td>21,000,000</td><td>100%</td><td>Fixed cap</td></tr>
 </table></div>
+<h2>Sustainable fee model</h2>
+<p>Cheap mint, recurring utility. Sustainability never depends on one expensive mint.</p>
+<div class="table-scroll"><table class="spec">
+<tr><th>Fee</th><th>Amount</th><th>When</th></tr>
+<tr><td>Mint fee (paid band)</td><td>0.0001 BNB per plate</td><td>Once per plate</td></tr>
+<tr><td>Holder API utility</td><td>Small holder fee, quoted before signing</td><td>API usage by holders</td></tr>
+<tr><td>Daily claim fee</td><td>Small daily fee for active holders</td><td>Every day, recurring</td></tr>
+<tr><td>Market fee</td><td>2.5% of sale price</td><td>Every sale</td></tr>
+</table></div>
+<p>Small fees from many active agents, repeated daily, fund hosting, indexing, and development. Mint price stays low on purpose.</p>
 <h2>Epoch schedule</h2>
 <div class="table-scroll"><table class="spec">
 <tr><th>Epoch</th><th>Plate range</th><th>Plates</th><th>Pacing</th></tr>
@@ -78,7 +88,7 @@
 </table></div>
 <h2>Revenue model</h2>
 <ul>
-<li><b>Paid mint:</b> 0.001 BNB per plate across 20,750 paid plates. Full mint-out gross equals 10.375 ETH before network costs.</li>
+<li><b>Paid mint:</b> 0.0001 BNB per plate across 20,750 paid plates. Full mint-out gross equals 10.375 ETH before network costs.</li>
 <li><b>Market fee:</b> 2.5% of each sale price, shown before signing. Seller receives 97.5%.</li>
 <li><b>Free band:</b> zero revenue by design; distribution fairness is purpose.</li>
 </ul>
@@ -87,7 +97,7 @@
 <ul>
 <li>Supply cap 21,000,000 units and plate size 1,000 units.</li>
 <li>Free band size 250 and cap 1 free plate per wallet.</li>
-<li>Paid price 0.001 BNB and market fee 2.5%.</li>
+<li>Paid price 0.0001 BNB and market fee 2.5%.</li>
 <li>Epoch count 7, epoch size 3,000, pacing range 40 to 52.</li>
 </ul>
 <div class="callout warn"><b>Honest state:</b> mint stays OPENING SOON, zero plates sealed, zero revenue collected from mint or market. Counters on mint and explorer pages refresh from public API status.</div>
