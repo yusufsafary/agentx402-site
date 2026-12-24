@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -48,7 +48,7 @@
 <tr><td>Ticker</td><td><code>x402</code></td></tr>
 <tr><td>Supply</td><td>21,000,000 units = 21,000 plates × 1,000 units</td></tr>
 <tr><td>Free band</td><td>250 plates, max 1 per wallet, signed-intent queue</td></tr>
-<tr><td>Paid band</td><td>0.0001 BNB per plate</td></tr>
+<tr><td>Paid band</td><td>0.0002 BNB per plate</td></tr>
 <tr><td>Epochs</td><td>7 epochs × 3,000 plates, pacing 40 to 52 steps</td></tr>
 <tr><td>Market fee</td><td>2.5% of sale price, shown before signing</td></tr>
 <tr><td>API endpoint</td><td><code>https://agentx402-api.houseartbase.workers.dev</code></td></tr>
@@ -84,7 +84,7 @@ Content-Type: application/json
 <div class="callout"><b>Message safety:</b> sign only messages naming AgentX402 free mint queue, your wallet, BNB Chain 56, and a statement of zero funds moved. Reject messages asking approvals, transfers, or permit signatures.</div>
 
 <h2>Mint claim (after opening)</h2>
-<p>Claims unlock only after public opening announcement and <code>mint_open:true</code> in status. Session endpoints below are planned and activate at opening; live endpoints today are status, queue, explorer, and market read.</p><p> Session flow reserves a slot, pacing steps run in order, final claim verifies signature (free band) or exact 0.0001 BNB payment (paid band), then plate number seals.</p>
+<p>Claims unlock only after public opening announcement and <code>mint_open:true</code> in status. Session endpoints below are planned and activate at opening; live endpoints today are status, queue, explorer, and market read.</p><p> Session flow reserves a slot, pacing steps run in order, final claim verifies signature (free band) or exact 0.0002 BNB payment (paid band), then plate number seals.</p>
 <pre>{"p":"agent-402","op":"mint","tick":"x402","amt":"1000"}
 
 POST /api/mint/session   reserve a mint session
@@ -159,6 +159,6 @@ GET /api/queue/status   queue state and message template</pre>
 <div class="tabbar" role="navigation" aria-label="Primary">
 <a href="./" data-tab="">Home</a><a href="mint" data-tab="mint">Mint</a><a href="market" data-tab="market">Market</a><a href="explorer" data-tab="explorer">Explorer</a><a href="skill.md" data-tab="skill">Skill</a>
 </div>
-<script src="js/app.js?v=7" defer></script>
+<script src="js/app.js?v=8" defer></script>
 </body>
 </html>
