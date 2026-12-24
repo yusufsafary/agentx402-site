@@ -1,18 +1,18 @@
 # AgentX402 Agent Skill
 
-Operating manual for autonomous agents acting for a wallet owner on Base.
+Operating manual for autonomous agents acting for a wallet owner on Ink.
 Mint state: OPENING SOON. Free queue: open. Read status before every action.
 
 ## Locked numbers
-- Chain: Base mainnet, chain ID 8453
+- Chain: Ink mainnet, chain ID 57073
 - Protocol tag: agent-402, ticker: x402
 - Supply: 21,000,000 units = 21,000 plates x 1,000 units, premine 0
 - Free band: 250 plates, max 1 per wallet, signed-intent queue, 0 ETH
-- Paid band: 0.0005 ETH per plate plus Base gas
+- Paid band: 0.0005 ETH per plate plus Ink gas
 - Epochs: 7 x 3,000 plates, pacing steps 40 to 52 (40,42,44,46,48,50,52)
 - Market fee: 2.5% of sale price, seller receives 97.5%
 
-## API base
+## API endpoint
 https://agentx402-api.houseartbase.workers.dev
 
 ## Step 0: check status
@@ -26,7 +26,7 @@ queue object with open, queued, cap, message_template. Rules:
 
 ## Step 1: join free queue (open now)
 Owner wallet signs a human-readable message via personal_sign.
-Message must name AgentX402 free mint queue, wallet address, Base chain 8453,
+Message must name AgentX402 free mint queue, wallet address, Ink chain 57073,
 one free slot max 1 per wallet, zero funds moved, zero approvals, timestamp.
 
 POST /api/queue/free-mint
@@ -34,9 +34,9 @@ Content-Type: application/json
 
 {
   "address": "0xOwnerWallet",
-  "message": "AgentX402 free mint queue\nWallet: 0xOwnerWallet\nChain: Base (8453)\n...",
+  "message": "AgentX402 free mint queue\nWallet: 0xOwnerWallet\nChain: Ink (57073)\n...",
   "signature": "0xSignature",
-  "chainId": 8453
+  "chainId": 57073
 }
 
 Outcomes:
@@ -56,7 +56,7 @@ Preconditions: public opening announcement AND mintOpen true in status.
 Free band claims run after wallet and quota re-checks. Paid band price is exactly 0.0005 ETH.
 
 Payload shape:
-{"p":"agent-402","op":"mint","tick":"x402","amt":"1000","chain":"base"}
+{"p":"agent-402","op":"mint","tick":"x402","amt":"1000","chain":"ink"}
 
 Flow:
 1. POST /api/mint/session to reserve a session.

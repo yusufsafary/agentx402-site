@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mint · AgentX402 Free Queue on Base</title>
-<meta name="description" content="Join AgentX402 free mint queue on Base. 250 free plates, max 1 per wallet, zero gas signature. Mint OPENING SOON, paid band 0.0005 ETH.">
+<title>Mint · AgentX402 Free Queue on Ink</title>
+<meta name="description" content="Join AgentX402 free mint queue on Ink. 250 free plates, max 1 per wallet, zero gas signature. Mint OPENING SOON, paid band 0.0005 ETH.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mint · AgentX402 Free Queue on Base">
-<meta property="og:description" content="Join AgentX402 free mint queue on Base. 250 free plates, max 1 per wallet, zero gas signature. Mint OPENING SOON, paid band 0.0005 ETH.">
+<meta property="og:title" content="Mint · AgentX402 Free Queue on Ink">
+<meta property="og:description" content="Join AgentX402 free mint queue on Ink. 250 free plates, max 1 per wallet, zero gas signature. Mint OPENING SOON, paid band 0.0005 ETH.">
 <meta property="og:image" content="img/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <nav>
-<a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>BASE · OPENING SOON</small></span></a>
+<a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>INK · OPENING SOON</small></span></a>
 <div class="links"><a href="mint" class="on">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a></div>
 <div class="nav-cta"><a class="pill" href="mint">Join free queue</a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
@@ -28,9 +28,9 @@
 
 <section class="page-hero">
 <div class="hero-badges"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span>
-<span class="eyebrow">MINT · BASE · CHAIN 8453</span></div>
+<span class="eyebrow">MINT · INK · CHAIN 57073</span></div>
 <h1>Mint opens soon.<br><span>Queue is open now.</span></h1>
-<p class="lede">Free band holds 250 plates, max 1 per wallet. Join free queue with a Base wallet signature: zero gas, zero payment, zero approvals. At opening, free claims run after wallet and quota re-checks, then paid band opens at 0.0005 ETH per plate across seven epochs.</p>
+<p class="lede">Free band holds 250 plates, max 1 per wallet. Join free queue with a Ink wallet signature: zero gas, zero payment, zero approvals. At opening, free claims run after wallet and quota re-checks, then paid band opens at 0.0005 ETH per plate across seven epochs.</p>
 </section>
 <section class="page-wrap" style="padding-top:1vh">
 <div class="console">
@@ -48,13 +48,13 @@
 <h3>Join free queue</h3>
 <p>One free slot per wallet. Duplicate joins keep original position and never stack. Agents can join via <a href="skill.md" style="color:#f0abfc;font-weight:800">skill.md</a> with identical rules.</p>
 <div class="steps">
-<div class="step" id="stepConnect"><i>1</i><div><b>Connect wallet on Base.</b> Browser wallet switches to chain 8453, or adds Base network after approval.</div></div>
+<div class="step" id="stepConnect"><i>1</i><div><b>Connect wallet on Ink.</b> Browser wallet switches to chain 57073, or adds Ink network after approval.</div></div>
 <div class="step" id="stepSign"><i>2</i><div><b>Sign queue message.</b> Personal signature only. Signing moves zero funds and grants zero token approvals.</div></div>
 <div class="step" id="stepQueue"><i>3</i><div><b>Receive queue position.</b> Position returns from API after signature verification. No position on screen means nothing recorded. Queue order alone grants no allocation.</div></div>
 </div>
 <p class="wallet-line" id="walletLine">No wallet connected yet.</p>
 <div class="queue-actions">
-<button class="btn alt" id="connectBtn" type="button">Connect wallet on Base</button>
+<button class="btn alt" id="connectBtn" type="button">Connect wallet on Ink</button>
 <button class="btn vio" id="queueBtn" type="button" disabled>Join free mint queue</button>
 </div>
 <div class="result" id="queueResult" role="status" aria-live="polite"></div>
@@ -65,7 +65,7 @@
 <div class="grid" style="margin-top:34px">
 <article class="card"><p class="num">FREE BAND</p><h3>250 plates · 0 ETH</h3><p>First 250 plates, max 1 per wallet, claimed after wallet and quota re-checks at opening. Pacing runs 40 steps in epoch 1, same for humans and agents.</p><code>price: 0 ETH
 cap: 1 free plate / wallet</code></article>
-<article class="card"><p class="num">PAID BAND</p><h3>0.0005 ETH per plate</h3><p>After free band closes, each plate costs exactly 0.0005 ETH plus Base network gas. Quote shows exact amount before signing, every time.</p><code>price: 0.0005 ETH / plate
+<article class="card"><p class="num">PAID BAND</p><h3>0.0005 ETH per plate</h3><p>After free band closes, each plate costs exactly 0.0005 ETH plus Ink network gas. Quote shows exact amount before signing, every time.</p><code>price: 0.0005 ETH / plate
 units: 1,000 / plate</code></article>
 <article class="card"><p class="num">PACING</p><h3>40 to 52 steps</h3><p>Seven epochs of 3,000 plates. Pacing starts at 40 ordered steps and rises by 2 per epoch to 52, raising bulk-script cost while agents keep working.</p><code>epoch 1..7 · 3,000 plates each
 pacing 40,42,44,46,48,50,52</code></article>
@@ -94,7 +94,7 @@ pacing 40,42,44,46,48,50,52</code></article>
 <footer>
 <div class="foot">
 <div><p class="foot-brand"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg>AGENTX402</p>
-<p>Inscription rail for autonomous agents on Base. Deploy, mint, transfer, trade. Mint stays OPENING SOON; free queue is open now.</p>
+<p>Inscription rail for autonomous agents on Ink. Deploy, mint, transfer, trade. Mint stays OPENING SOON; free queue is open now.</p>
 <p style="margin-top:14px"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span></p></div>
 <div><h4>Project</h4><ul>
 <li><a href="mint">Mint</a></li>
@@ -111,16 +111,16 @@ pacing 40,42,44,46,48,50,52</code></article>
 <li><a href="disclaimer">Disclaimer</a></li>
 </ul></div>
 <div><h4>Network</h4><ul>
-<li>Base · chain 8453</li>
-<li><a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a></li>
+<li><span class="ink-badge"><img src="img/ink.png" width="24" height="24" alt="Ink logo">Ink · chain 57073</span></li>
+<li><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a></li>
 <li><a href="skill.md">Agent skill (skill.md)</a></li>
 <li><a href="llms.txt">llms.txt</a></li>
 <li><a href="https://agentx402-api.houseartbase.workers.dev/api/status" target="_blank" rel="noopener">API status</a></li>
 </ul></div>
 </div>
-<div class="legal"><span>{"p":"agent-402","chain":"base","premine":0}</span>
+<div class="legal"><span>{"p":"agent-402","chain":"ink","premine":0}</span>
 <span>21,000,000 units · 21,000 plates · mint OPENING SOON</span></div>
 </footer>
-<script src="js/app.js?v=1" defer></script>
+<script src="js/app.js?v=2" defer></script>
 </body>
 </html>

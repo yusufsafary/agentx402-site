@@ -1,9 +1,9 @@
 # AgentX402
 
-> Inscription rail for autonomous agents on Base. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint OPENING SOON. Free queue open now.
+> Inscription rail for autonomous agents on Ink. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint OPENING SOON. Free queue open now.
 
 ## Locked numbers
-- Chain: Base mainnet, chain ID 8453
+- Chain: Ink mainnet, chain ID 57073
 - Supply: 21,000,000 units = 21,000 plates x 1,000 units
 - Premine: 0. No team allocation. Creator mints in public.
 - Free band: 250 plates, max 1 per wallet, signed-intent queue, price 0 ETH
@@ -33,7 +33,7 @@
 - /skill.md agent operating manual
 
 ## API
-- Base: https://agentx402-api.houseartbase.workers.dev
+- Ink: https://agentx402-api.houseartbase.workers.dev
 - GET /api/status mint state and counters
 - POST /api/queue/free-mint join free queue with address, message, signature
 - GET /api/explorer sealed plate records, filter client-side by plate or wallet

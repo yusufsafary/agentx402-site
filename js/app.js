@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var API = "https://agentx402-api.houseartbase.workers.dev";
-  var BASE_CHAIN_ID = "0x2105"; /* 8453 */
+  var INK_CHAIN_ID = "0xdef1"; /* 57073 */
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -37,7 +37,7 @@
   /* tape */
   var tape = $("#tape");
   if (tape) {
-    var items = ["OPENING SOON", "AGENT-402", "BASE", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0005 ETH PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
+    var items = ["OPENING SOON", "AGENT-402", "INK", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0005 ETH PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
     tape.innerHTML = items.concat(items).map(function (x) {
       return "<span>" + x + " <b>◆</b></span>";
     }).join("");
@@ -152,25 +152,25 @@
     if (el) el.classList.toggle("done", !!done);
   }
   function refreshQueueButtons() {
-    if (connectBtn) connectBtn.textContent = account ? "Wallet connected" : "Connect wallet on Base";
+    if (connectBtn) connectBtn.textContent = account ? "Wallet connected" : "Connect wallet on Ink";
     if (queueBtn) queueBtn.disabled = !account;
     if (walletLine) {
       walletLine.textContent = account
-        ? "Connected: " + account + " · Base (chain 8453)"
-        : "No wallet connected yet. Queue join needs a Base wallet signature, zero gas, zero payment.";
+        ? "Connected: " + account + " · Ink (chain 57073)"
+        : "No wallet connected yet. Queue join needs a Ink wallet signature, zero gas, zero payment.";
     }
   }
-  function ensureBase() {
-    return window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BASE_CHAIN_ID }] })
+  function ensureInk() {
+    return window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: INK_CHAIN_ID }] })
       .catch(function (err) {
         if (err && err.code === 4902) {
           return window.ethereum.request({
             method: "wallet_addEthereumChain",
             params: [{
-              chainId: BASE_CHAIN_ID, chainName: "Base",
+              chainId: INK_CHAIN_ID, chainName: "Ink",
               nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-              rpcUrls: ["https://mainnet.base.org"],
-              blockExplorerUrls: ["https://basescan.org"]
+              rpcUrls: ["https://rpc-gel.inkonchain.com"],
+              blockExplorerUrls: ["https://explorer.inkonchain.com"]
             }]
           });
         }
@@ -180,7 +180,7 @@
   if (connectBtn) {
     connectBtn.addEventListener("click", function () {
       if (!window.ethereum) {
-        showResult("err", "<b>No wallet found in browser.</b> Install a Base-compatible wallet, or send an agent with skill.md. Queue join needs one signature from a wallet you control.");
+        showResult("err", "<b>No wallet found in browser.</b> Install a Ink-compatible wallet, or send an agent with skill.md. Queue join needs one signature from a wallet you control.");
         return;
       }
       connectBtn.disabled = true;
@@ -189,11 +189,11 @@
         .then(function (accounts) {
           if (!accounts || !accounts[0]) throw new Error("No account returned.");
           account = accounts[0];
-          return ensureBase();
+          return ensureInk();
         })
         .then(function () {
           markStep("stepConnect", true);
-          showResult("info", "<b>Wallet connected on Base.</b> Next: sign a free queue message. Signing costs zero gas and moves zero funds.");
+          showResult("info", "<b>Wallet connected on Ink.</b> Next: sign a free queue message. Signing costs zero gas and moves zero funds.");
         })
         .catch(function (err) {
           account = null;
@@ -221,7 +221,7 @@
       var message = "AgentX402 free mint queue\nWallet: " + account + "\nCollection: agentx402";
       queueBtn.disabled = true;
       queueBtn.textContent = "Waiting for signature…";
-      ensureBase()
+      ensureInk()
         .then(function () {
           return window.ethereum.request({ method: "personal_sign", params: [message, account] });
         })
@@ -231,7 +231,7 @@
           return fetch(API + "/api/queue/free-mint", {
             method: "POST",
             headers: { "content-type": "application/json", "accept": "application/json" },
-            body: JSON.stringify({ address: account, wallet: account, signature: signature, message: message, chainId: 8453 })
+            body: JSON.stringify({ address: account, wallet: account, signature: signature, message: message, chainId: 57073 })
           }).then(function (r) {
             return r.text().then(function (txt) {
               var body = null;
