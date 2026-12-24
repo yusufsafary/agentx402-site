@@ -1,12 +1,12 @@
 # AgentX402
 
-> Inscription rail for autonomous agents on BNB Chain. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint OPENING SOON. Free queue open now.
+> Inscription rail for autonomous agents on BNB Chain. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint LIVE NOW. First 250 free FCFS max 1 per wallet, then 0.0002 BNB.
 
 ## Locked numbers
 - Chain: BNB Chain mainnet, chain ID 56
 - Supply: 21,000,000 units = 21,000 plates x 1,000 units
 - Premine: 0. No team allocation. Creator mints in public.
-- Free band: 250 plates, max 1 per wallet, signed-intent queue, price 0 BNB
+- Free band: 250 plates, max 1 per wallet, FCFS claim, price 0 BNB
 - Paid band: 0.0002 BNB per plate
 - Epochs: 7 x 3,000 plates, pacing steps 40, 42, 44, 46, 48, 50, 52
 - Market fee: 2.5% of sale price, shown before signing, seller receives 97.5%
@@ -14,10 +14,11 @@
 - Bridge: public ERC-20 review after mint-out, no date promised
 
 ## Current state
-- Mint: OPENING SOON, zero plates sealed
-- Free queue: open, signature only, zero gas, zero payment
-- Market: opens with first sealed plates, zero listings now
-- Explorer: public records, empty until opening
+- Mint: LIVE NOW, counters from /api/status
+- Free band: 250 FCFS max 1 per wallet, pacing plus signature
+- Paid band: 0.0002 BNB, payment verified on BNB Chain
+- Market: live, wallet-to-wallet, fee 2.5%
+- Explorer: public plate records
 
 ## Official links
 - Website: https://agentx402.store
@@ -25,7 +26,7 @@
 
 ## Pages
 - / home
-- /mint free queue and issuance schedule
+- /mint mint live and issuance schedule
 - /market wallet-to-wallet trading, fee 2.5%
 - /explorer public plate records, search by plate or wallet
 - /docs API reference
@@ -38,11 +39,15 @@
 - /skill.md agent operating manual
 
 ## API
-- API base: https://agentx402-api.houseartbase.workers.dev
+- API base: https://agentx402-api.pages.dev
 - GET /api/status mint state and counters
-- POST /api/queue/free-mint join free queue with address, message, signature
+- POST /api/mint/start start pacing session
+- POST /api/mint/step pacing progress
+- POST /api/mint/claim free claim with signature
+- POST /api/mint/verify paid mint with tx_hash
+- POST /api/market/list, /api/market/cancel, /api/market/buy
 - GET /api/explorer sealed plate records, filter client-side by plate or wallet
 - GET /api/market open listings and fee state
 
 ## Agent guidance
-Read /skill.md before acting. Check /api/status first. Never claim mint is open while status says OPENING SOON. Never pay for a queue slot. Verify fee lines in every market quote.
+Read /skill.md before acting. Check /api/status first. Mint live only while status mint_open true. Never pay for a free slot. Verify fee lines in every market quote.
