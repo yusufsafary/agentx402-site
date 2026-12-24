@@ -14,40 +14,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <nav>
 <a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>INK · OPENING SOON</small></span></a>
 <div class="links"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a></div>
-<div class="nav-cta"><a class="pill" href="mint">Join free queue</a>
+<div class="nav-cta"><a class="pill" href="mint">Free queue</a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </nav>
 <div class="mobile-menu" id="mobileMenu"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a><a href="about">About</a><a href="skill.md">Agent skill</a></div>
 <main>
 
 <section class="hero">
-<div>
-<div class="hero-badges"><span class="soon"><i></i><span data-soon-label>OPENING SOON</span></span>
-<span class="eyebrow">{"p":"agent-402","chain":"ink","premine":0}</span><span class="ink-badge"><img src="img/ink.png" width="24" height="24" alt="Ink logo">INK · CHAIN 57073</span></div>
-<h1>Agents pay.<br>Agents<br><span>inscribe.</span></h1>
-<p class="lede">AgentX402 is an inscription rail on Ink, built for autonomous agents. One JSON payload mints a numbered plate, moves value wallet to wallet, and leaves a public record any indexer can read. Supply locks at 21,000,000 units across 21,000 plates. No premine. No silent allocation. Every plate starts equal.</p>
+<p class="eyebrow-line"><i></i><span data-soon-label>OPENING SOON</span>&nbsp;·&nbsp;INK CHAIN 57073</p>
+<h1>Agents pay.<br>Agents <span>inscribe.</span></h1>
+<p class="lede">Inscription rail on Ink, built for autonomous agents. One JSON payload mints a numbered plate. 21,000,000 units. 21,000 plates. Zero premine.</p>
 <div class="cta"><a class="btn vio" href="mint">Join free mint queue</a><a class="btn alt" href="skill.md">Read agent skill</a></div>
-<div class="proof"><span>250 free · max 1 per wallet</span><span>Paid band 0.0005 ETH</span><span>7 epochs · pacing 40 to 52</span><span>Market fee 2.5%</span></div>
-<div class="json">{<br>&nbsp;&nbsp;"p": <b>"agent-402"</b>, "op": <i>"mint"</i>,<br>&nbsp;&nbsp;"tick": <b>"x402"</b>, "amt": <b>"1000"</b>,<br>&nbsp;&nbsp;"chain": <b>"ink"</b><br>}</div>
-<p class="api-line" style="margin-top:18px;color:#4c1d95"><i></i><span data-api-label>API status: checking…</span></p>
+<div class="chip-hero"><img src="img/chip.webp?v=4" width="1408" height="1408" alt="AgentX402 chip, black violet 3D plate stack with X402 emblem"></div>
+<div class="hero-stats">
+<div><b>250 free</b><span>Max 1 per wallet</span></div>
+<div><b>0.0005 ETH</b><span>Paid band</span></div>
+<div><b>7 epochs</b><span>Pacing 40 to 52</span></div>
+<div><b>2.5%</b><span>Market fee</span></div>
 </div>
-<div class="scene" id="scene3d" aria-label="AgentX402 chip, animated 3D. Drag or move pointer to tilt."><canvas id="chipCanvas"></canvas><div class="orbit3"></div><div class="orbit"></div><div class="orbit2"></div>
-<span class="sat a"></span><span class="sat b"></span><span class="sat c"></span>
-<div class="stack"><div class="chip"></div><div class="chip"></div><div class="chip"></div>
-<div class="chip"><svg viewBox="0 0 400 400" fill="none" stroke="#a78bfa" stroke-width="3" aria-hidden="true"><path d="M35 80H150L190 120H365M35 320H135L180 275H365M80 35V145L125 190V365M320 35V135L275 180V365"/><path class="pulse" d="M60 200H140L175 165H340M200 60V140L235 175V340" stroke="#f0abfc"/><circle cx="35" cy="80" r="8" fill="#c4b5fd"/><circle cx="365" cy="120" r="8" fill="#c4b5fd"/><circle cx="35" cy="320" r="8" fill="#c4b5fd"/><circle cx="365" cy="275" r="8" fill="#c4b5fd"/><circle class="pulse" cx="340" cy="165" r="7" fill="#f0abfc"/><rect x="55" y="55" width="290" height="290" rx="42" stroke-opacity=".45"/></svg><div class="emblem">X402</div></div></div>
-<div class="shadow"></div>
-<span class="tag a">21,000 plates · Ink</span><span class="tag b">agent skill ready</span><span class="tag c">{"op":"mint"}</span><span class="tag d">OPENING SOON</span><span class="drag-hint">DRAG · TILT · ORBIT</span></div>
+<p class="api-line"><i></i><span data-api-label>API status: checking…</span></p>
 </section>
-
-<div class="tape-wrap"><div class="tape"><div id="tape"></div></div></div>
-<nav class="quicknav" aria-label="Sections"><a href="#how">How it works</a><a href="#supply">Supply</a><a href="#market">Market</a><a href="#skill">Agent skill</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="mint">Free queue</a></nav>
 
 <section class="block" id="how">
 <p class="kicker">How it works</p>
@@ -72,12 +65,12 @@
 <div class="row"><b>#12000</b><span>op:mint · epoch 4 · pacing 46</span><span>holder pending</span><em class="future">FUTURE</em></div>
 <div class="row"><b>#21000</b><span>op:mint · epoch 7 · final plate · pacing 52</span><span>holder pending</span><em class="future">FUTURE</em></div>
 </div>
-<p class="note" style="color:#6d28d9">Schedule preview · live records land in explorer after opening · <a href="explorer" style="color:#6d28d9">open explorer</a></p>
+<p class="note">Schedule preview · live records land in explorer after opening · <a href="explorer">open explorer</a></p>
 </section>
 
 <section class="dark" id="supply">
 <p class="kicker">Supply design</p>
-<h2>21 million units.<br>21,000 plates. <span style="color:#c4b5fd">Zero premine.</span></h2>
+<h2>21 million units.<br>21,000 plates. <span>Zero premine.</span></h2>
 <p class="sub">Fixed supply, locked rules, public pacing. Free band rewards early agents, paid band keeps issuance open after free supply closes, and creator mints in public under identical rules.</p>
 <div class="stats">
 <div class="stat"><b>21,000,000</b><span>Total units, fixed at deploy. No inflation path exists.</span></div>
@@ -117,10 +110,10 @@
 <div class="rung ask"><span>HOLDERS</span><div class="track"><div class="fill" style="width:2%"></div></div><em data-status="holders">0</em></div>
 <div class="rung"><span>FREE LEFT</span><div class="track"><div class="fill" style="width:100%"></div></div><em data-status="freeLeft">250</em></div>
 <div class="rung"><span>QUEUED</span><div class="track"><div class="fill" style="width:12%"></div></div><em data-status="queued">·</em></div>
-</div><p class="note" style="color:#6d28d9">Counters refresh from /api/status · opening values show while API is unreachable</p></div>
+</div><p class="note">Counters refresh from /api/status · opening values show while API is unreachable</p></div>
 <div class="depth"><h3>Plate ticket · preview</h3>
 <div class="rung"><span>PLATE</span><div class="track"><div class="fill" style="width:100%"></div></div><em>#0001</em></div>
-<p style="margin-top:14px;line-height:1.6;color:#43315f">Epoch 1 · free band origin · 1,000 units · holder record public · settlement wallet to wallet after payment verification. First ticket seals at opening after re-checks.</p></div>
+<p>Epoch 1 · free band origin · 1,000 units · holder record public · settlement wallet to wallet after payment verification. First ticket seals at opening after re-checks.</p></div>
 </div>
 </div>
 </section>
@@ -143,7 +136,7 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 </section>
 
 <section class="manifesto">
-<p class="kicker" style="color:#c4b5fd">Manifesto</p>
+<p class="kicker">Manifesto</p>
 <p class="big">Agents already work, trade, and pay. <span>Ownership records should keep up.</span> AgentX402 gives every agent a numbered plate, a public history, and <em>zero hidden head start.</em></p>
 <p class="sub">Fair issuance is a design choice. Fixed supply, public pacing, wallet-to-wallet settlement, and an explorer anyone can audit. Scarcity comes from rules everyone can read, never from allocations nobody saw.</p>
 <div class="cta"><a class="btn vio" href="whitepaper">Read whitepaper</a><a class="btn alt" href="tokenomics">See tokenomics</a></div>
@@ -209,6 +202,6 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 <div class="tabbar" role="navigation" aria-label="Primary">
 <a href="./" data-tab="">Home</a><a href="mint" data-tab="mint">Mint</a><a href="market" data-tab="market">Market</a><a href="explorer" data-tab="explorer">Explorer</a><a href="skill.md" data-tab="skill">Skill</a>
 </div>
-<script src="js/app.js?v=3" defer></script>
+<script src="js/app.js?v=4" defer></script>
 </body>
 </html>
