@@ -376,3 +376,248 @@
     });
   });
 })();
+
+/* ===== v3: real 3D chip canvas, tilt, reveal, tabbar, progress ===== */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* tabbar active */
+  var path = location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "");
+  document.querySelectorAll(".tabbar a").forEach(function (a) {
+    if (a.getAttribute("data-tab") === path) a.classList.add("on");
+  });
+
+  /* scroll progress */
+  var prog = document.getElementById("progress");
+  if (prog) {
+    var onScroll = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  /* reveal on scroll */
+  if (!reduced && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll(
+      "section.block, .dark, .manifesto, .card, .depth, .ledger, .phase, .faq details, .console, .term, .list div, .epoch, .stat");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    targets.forEach(function (el, i) {
+      el.classList.add("rv");
+      el.style.transitionDelay = (i % 3) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ---------- 3D chip ---------- */
+  var scene = document.getElementById("scene3d");
+  var canvas = document.getElementById("chipCanvas");
+  if (!scene || !canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  scene.classList.add("canvas-on");
+
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    var r = scene.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize(); addEventListener("resize", resize);
+
+  var tiltX = 0, tiltY = 0, tTiltX = 0, tTiltY = 0, dragging = false, lastPX = 0, lastPY = 0;
+  scene.addEventListener("pointermove", function (e) {
+    var r = scene.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    if (dragging) {
+      tTiltY = Math.max(-0.85, Math.min(0.85, tTiltY + (e.clientX - lastPX) * 0.008));
+      tTiltX = Math.max(-0.55, Math.min(0.55, tTiltX + (e.clientY - lastPY) * 0.006));
+    } else { tTiltY = nx * 0.55; tTiltX = ny * 0.35; }
+    lastPX = e.clientX; lastPY = e.clientY;
+    scene.style.setProperty("--px", nx.toFixed(3));
+    scene.style.setProperty("--py", ny.toFixed(3));
+  });
+  scene.addEventListener("pointerdown", function (e) { dragging = true; lastPX = e.clientX; lastPY = e.clientY; });
+  addEventListener("pointerup", function () { dragging = false; });
+  scene.addEventListener("pointerleave", function () {
+    if (!dragging) { tTiltX = 0; tTiltY = 0; scene.style.setProperty("--px", 0); scene.style.setProperty("--py", 0); }
+  });
+
+  function roundedSquare(half, rad, seg) {
+    var pts = [], corners = [[half - rad, half - rad, 0], [-(half - rad), half - rad, Math.PI / 2],
+      [-(half - rad), -(half - rad), Math.PI], [half - rad, -(half - rad), Math.PI * 1.5]];
+    corners.forEach(function (c) {
+      for (var i = 0; i <= seg; i++) {
+        var a = c[2] + (i / seg) * Math.PI / 2;
+        pts.push([c[0] + Math.cos(a) * rad, c[1] + Math.sin(a) * rad]);
+      }
+    });
+    return pts;
+  }
+  var outline = roundedSquare(1, 0.30, 7);
+  var traces = [
+    [[-0.82, -0.62], [-0.30, -0.62], [-0.10, -0.42], [0.82, -0.42]],
+    [[-0.82, 0.62], [-0.38, 0.62], [-0.16, 0.40], [0.82, 0.40]],
+    [[-0.62, -0.82], [-0.62, -0.30], [-0.42, -0.10], [-0.42, 0.82]],
+    [[0.62, -0.82], [0.62, -0.36], [0.42, -0.16], [0.42, 0.82]],
+    [[-0.82, 0.02], [-0.34, 0.02], [-0.18, -0.14], [0.70, -0.14]],
+    [[0.02, -0.82], [0.02, -0.34], [0.16, -0.20], [0.16, 0.70]]
+  ];
+  var nodes = [[-0.82, -0.62], [0.82, -0.42], [-0.82, 0.62], [0.82, 0.40], [-0.62, -0.82], [0.62, 0.82], [0.70, -0.14]];
+
+  function frame(t) {
+    var time = t * 0.001;
+    tiltX += (tTiltX - tiltX) * 0.06;
+    tiltY += (tTiltY - tiltY) * 0.06;
+    var yaw = (reduced ? -0.35 : Math.sin(time * 0.55) * 0.52) + tiltY;
+    var pitch = 0.62 + (reduced ? 0 : Math.sin(time * 0.42 + 1.2) * 0.13) + tiltX;
+    var bob = reduced ? 0 : Math.sin(time * 1.15) * H * 0.018;
+    var cx = W / 2, cy = H / 2 + bob;
+    var S = Math.min(W, H) * 0.335;
+    var cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    function proj(x, y, z) {
+      var x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
+      var y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      var persp = 3.4 / (3.4 + z2 * 0.55);
+      return [cx + x1 * S * persp, cy + y2 * S * persp, z2, persp];
+    }
+    ctx.clearRect(0, 0, W, H);
+
+    /* glow + shadow */
+    var glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, S * 2.1);
+    glow.addColorStop(0, "rgba(167,139,250,0.55)"); glow.addColorStop(0.55, "rgba(217,70,239,0.20)"); glow.addColorStop(1, "rgba(217,70,239,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(cx, H * 0.90); ctx.scale(1, 0.16);
+    var sh = ctx.createRadialGradient(0, 0, 4, 0, 0, S * 1.25);
+    sh.addColorStop(0, "rgba(46,16,101,0.50)"); sh.addColorStop(1, "rgba(46,16,101,0)");
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, S * 1.25, 0, 7); ctx.fill(); ctx.restore();
+
+    /* orbit rings + satellites */
+    for (var ring = 0; ring < 3; ring++) {
+      var rr = 1.38 + ring * 0.24, tilt = 0.30 + ring * 0.10, rot = time * (0.22 + ring * 0.07) * (ring % 2 ? -1 : 1);
+      ctx.beginPath();
+      for (var i = 0; i <= 90; i++) {
+        var a = (i / 90) * Math.PI * 2;
+        var px = Math.cos(a) * rr, pz = Math.sin(a) * rr;
+        var p = proj(px, Math.sin(a) * tilt * 0.55, pz * 0.62);
+        if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.strokeStyle = ring === 1 ? "rgba(139,92,246,0.55)" : "rgba(167,139,250,0.42)";
+      ctx.setLineDash(ring === 1 ? [5, 7] : []); ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+      for (var sat = 0; sat < 2; sat++) {
+        var sa = rot + sat * Math.PI * 1.13;
+        var sp2 = proj(Math.cos(sa) * rr, Math.sin(sa) * tilt * 0.55, Math.sin(sa) * rr * 0.62);
+        ctx.beginPath(); ctx.arc(sp2[0], sp2[1], ring === 0 ? 5 : 3.6, 0, 7);
+        ctx.fillStyle = sat ? "#d946ef" : "#7c3aed";
+        ctx.shadowColor = sat ? "#d946ef" : "#7c3aed"; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
+      }
+    }
+
+    /* stacked plates, back to front */
+    var layers = [-0.34, -0.20, -0.07, 0.07];
+    layers.forEach(function (z, li) {
+      var top = li === layers.length - 1;
+      var pts = outline.map(function (p) { return proj(p[0], p[1], z); });
+      /* side extrusion */
+      if (li > 0) {
+        var below = outline.map(function (p) { return proj(p[0], p[1], layers[li - 1]); });
+        for (var i = 0; i < pts.length; i++) {
+          var j = (i + 1) % pts.length;
+          if (pts[i][2] < -0.15 && pts[j][2] < -0.15) continue;
+          ctx.beginPath();
+          ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]);
+          ctx.lineTo(below[j][0], below[j][1]); ctx.lineTo(below[i][0], below[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(38,12,74," + (0.55 + li * 0.13) + ")"; ctx.fill();
+        }
+      }
+      ctx.beginPath();
+      pts.forEach(function (p, i) { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+      ctx.closePath();
+      var lightX = cx + Math.sin(time * 0.7) * S * 0.7;
+      var g = ctx.createLinearGradient(cx - S, cy - S, lightX, cy + S);
+      if (top) {
+        g.addColorStop(0, "#4c1d95"); g.addColorStop(0.45, "#150726"); g.addColorStop(0.78, "#3b1170"); g.addColorStop(1, "#701a9e");
+      } else {
+        g.addColorStop(0, "rgba(59,17,112," + (0.45 + li * 0.18) + ")");
+        g.addColorStop(1, "rgba(13,4,28," + (0.55 + li * 0.15) + ")");
+      }
+      ctx.fillStyle = g;
+      ctx.shadowColor = top ? "rgba(124,58,237,0.85)" : "transparent";
+      ctx.shadowBlur = top ? 42 : 0;
+      ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = top ? "#a78bfa" : "rgba(139,92,246," + (0.35 + li * 0.18) + ")";
+      ctx.lineWidth = top ? 2.6 : 1.6; ctx.stroke();
+
+      if (!top) return;
+      /* inner frame */
+      var inner = roundedSquare(0.80, 0.24, 7).map(function (p) { return proj(p[0], p[1], z + 0.012); });
+      ctx.beginPath();
+      inner.forEach(function (p, i) { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+      ctx.closePath(); ctx.strokeStyle = "rgba(196,181,253,0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+      /* circuit traces with travelling pulse */
+      traces.forEach(function (tr, ti) {
+        ctx.beginPath();
+        tr.forEach(function (p, i) {
+          var q = proj(p[0], p[1], z + 0.02);
+          if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+        });
+        ctx.strokeStyle = ti % 2 ? "rgba(240,171,252,0.75)" : "rgba(167,139,250,0.85)";
+        ctx.lineWidth = 2.1; ctx.stroke();
+        var segLens = [], total = 0;
+        for (var i = 1; i < tr.length; i++) {
+          var d = Math.hypot(tr[i][0] - tr[i - 1][0], tr[i][1] - tr[i - 1][1]);
+          segLens.push(d); total += d;
+        }
+        var dist = ((time * 0.55 + ti * 0.23) % 1) * total;
+        for (var k = 0; k < segLens.length; k++) {
+          if (dist <= segLens[k]) {
+            var f = segLens[k] ? dist / segLens[k] : 0;
+            var q2 = proj(tr[k][0] + (tr[k + 1][0] - tr[k][0]) * f,
+                          tr[k][1] + (tr[k + 1][1] - tr[k][1]) * f, z + 0.03);
+            ctx.beginPath(); ctx.arc(q2[0], q2[1], 3.4, 0, 7);
+            ctx.fillStyle = "#f0abfc"; ctx.shadowColor = "#f0abfc"; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+            break;
+          }
+          dist -= segLens[k];
+        }
+      });
+      nodes.forEach(function (n) {
+        var q = proj(n[0], n[1], z + 0.02);
+        ctx.beginPath(); ctx.arc(q[0], q[1], 4.6, 0, 7);
+        ctx.fillStyle = "#c4b5fd"; ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+      });
+      /* emblem sphere */
+      var c = proj(0, 0, z + 0.10);
+      var rad = S * 0.40 * c[3];
+      var eg = ctx.createRadialGradient(c[0] - rad * 0.38, c[1] - rad * 0.42, rad * 0.08, c[0], c[1], rad);
+      eg.addColorStop(0, "#ffffff"); eg.addColorStop(0.30, "#c4b5fd"); eg.addColorStop(0.62, "#7c3aed"); eg.addColorStop(1, "#2e1065");
+      ctx.beginPath();
+      ctx.ellipse(c[0], c[1], rad, rad * (0.72 + Math.abs(Math.sin(yaw)) * 0.20), 0, 0, 7);
+      ctx.fillStyle = eg; ctx.shadowColor = "rgba(192,132,252,0.95)"; ctx.shadowBlur = 46; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(237,233,254,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 " + Math.round(rad * 0.52) + "px Archivo, Arial, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(46,16,101,0.65)"; ctx.shadowBlur = 10;
+      ctx.fillText("X402", c[0], c[1] + rad * 0.02);
+      ctx.shadowBlur = 0;
+      /* specular sweep */
+      ctx.save(); ctx.clip();
+      var sweep = ((time * 0.16) % 1.6) - 0.3;
+      var sg = ctx.createLinearGradient(cx - S + sweep * S * 2.4, cy - S, cx - S + sweep * S * 2.4 + S * 0.55, cy + S);
+      sg.addColorStop(0, "rgba(255,255,255,0)"); sg.addColorStop(0.5, "rgba(255,255,255,0.14)"); sg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sg; ctx.fillRect(cx - S * 1.4, cy - S * 1.4, S * 2.8, S * 2.8);
+      ctx.restore();
+    });
+
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
