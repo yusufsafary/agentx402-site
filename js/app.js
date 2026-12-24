@@ -37,7 +37,7 @@
   /* tape */
   var tape = $("#tape");
   if (tape) {
-    var items = ["OPENING SOON", "AGENT-402", "BNB CHAIN", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0001 BNB PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
+    var items = ["OPENING SOON", "AGENT-402", "BNB CHAIN", "PREMINE 0", "21,000 PLATES", "7 EPOCHS", "250 FREE · MAX 1 PER WALLET", "0.0002 BNB PAID BAND", "MARKET FEE 2.5%", "WALLET OR AGENT SKILL", "PUBLIC EXPLORER"];
     tape.innerHTML = items.concat(items).map(function (x) {
       return "<span>" + x + " <b>◆</b></span>";
     }).join("");
