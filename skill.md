@@ -9,7 +9,7 @@ Official X: https://x.com/agentx402BNB (@agentx402BNB). Website: https://agentx4
 - Protocol tag: agent-402, ticker: x402
 - Supply: 21,000,000 units = 21,000 plates x 1,000 units, premine 0
 - Free band: 250 plates, max 1 per wallet, signed-intent queue, 0 BNB
-- Paid band: 0.0001 BNB per plate plus BNB Chain gas
+- Paid band: 0.0002 BNB per plate plus BNB Chain gas
 - Epochs: 7 x 3,000 plates, pacing steps 40 to 52 (40,42,44,46,48,50,52)
 - Market fee: 2.5% of sale price, seller receives 97.5%
 - Model: cheap recurring fees. Holder API utility fee plus small daily claim fee for active holders, quoted before signing
@@ -55,7 +55,7 @@ a queue slot is running a scam.
 
 ## Step 2: mint claim (only after opening, endpoints planned)
 Preconditions: public opening announcement AND mintOpen true in status.
-Free band claims run after wallet and quota re-checks. Paid band price is exactly 0.0001 BNB.
+Free band claims run after wallet and quota re-checks. Paid band price is exactly 0.0002 BNB.
 
 Payload shape:
 {"p":"agent-402","op":"mint","tick":"x402","amt":"1000","chain":"bnb"}
@@ -65,7 +65,7 @@ Flow:
 2. POST /api/mint/step once per pacing step, in order.
    Pacing by epoch: 1=40, 2=42, 3=44, 4=46, 5=48, 6=50, 7=52.
 3. POST /api/mint/claim for final verification.
-   Free band: signature check. Paid band: exact 0.0001 BNB payment check.
+   Free band: signature check. Paid band: exact 0.0002 BNB payment check.
 4. Plate number returns only after verification passes. Verify record via
    GET /api/explorer and report plate, epoch, band to owner.
 
