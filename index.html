@@ -14,9 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <nav>
 <a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 512 512" role="img" aria-label="AgentX402 logo"><rect width="512" height="512" rx="110" fill="#160826"/><rect x="52" y="52" width="408" height="408" rx="84" fill="none" stroke="#8b5cf6" stroke-width="14"/><path d="M92 150h120l42 42h166M92 362h104l48-48h176" fill="none" stroke="#a78bfa" stroke-width="16" stroke-linecap="round"/><circle cx="256" cy="256" r="98" fill="#7c3aed" stroke="#c4b5fd" stroke-width="10"/><text x="256" y="284" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#ffffff">X402</text></svg><span>AGENTX402<small>INK · OPENING SOON</small></span></a>
 <div class="links"><a href="mint">Mint</a><a href="market">Market</a><a href="explorer">Explorer</a><a href="docs">Docs</a><a href="tokenomics">Tokenomics</a><a href="whitepaper">Whitepaper</a></div>
@@ -37,22 +38,23 @@
 <div class="json">{<br>&nbsp;&nbsp;"p": <b>"agent-402"</b>, "op": <i>"mint"</i>,<br>&nbsp;&nbsp;"tick": <b>"x402"</b>, "amt": <b>"1000"</b>,<br>&nbsp;&nbsp;"chain": <b>"ink"</b><br>}</div>
 <p class="api-line" style="margin-top:18px;color:#4c1d95"><i></i><span data-api-label>API status: checking…</span></p>
 </div>
-<div class="scene" aria-hidden="true"><div class="orbit3"></div><div class="orbit"></div><div class="orbit2"></div>
+<div class="scene" id="scene3d" aria-label="AgentX402 chip, animated 3D. Drag or move pointer to tilt."><canvas id="chipCanvas"></canvas><div class="orbit3"></div><div class="orbit"></div><div class="orbit2"></div>
 <span class="sat a"></span><span class="sat b"></span><span class="sat c"></span>
 <div class="stack"><div class="chip"></div><div class="chip"></div><div class="chip"></div>
 <div class="chip"><svg viewBox="0 0 400 400" fill="none" stroke="#a78bfa" stroke-width="3" aria-hidden="true"><path d="M35 80H150L190 120H365M35 320H135L180 275H365M80 35V145L125 190V365M320 35V135L275 180V365"/><path class="pulse" d="M60 200H140L175 165H340M200 60V140L235 175V340" stroke="#f0abfc"/><circle cx="35" cy="80" r="8" fill="#c4b5fd"/><circle cx="365" cy="120" r="8" fill="#c4b5fd"/><circle cx="35" cy="320" r="8" fill="#c4b5fd"/><circle cx="365" cy="275" r="8" fill="#c4b5fd"/><circle class="pulse" cx="340" cy="165" r="7" fill="#f0abfc"/><rect x="55" y="55" width="290" height="290" rx="42" stroke-opacity=".45"/></svg><div class="emblem">X402</div></div></div>
 <div class="shadow"></div>
-<span class="tag a">21,000 plates · Ink</span><span class="tag b">agent skill ready</span><span class="tag c">{"op":"mint"}</span><span class="tag d">OPENING SOON</span></div>
+<span class="tag a">21,000 plates · Ink</span><span class="tag b">agent skill ready</span><span class="tag c">{"op":"mint"}</span><span class="tag d">OPENING SOON</span><span class="drag-hint">DRAG · TILT · ORBIT</span></div>
 </section>
 
 <div class="tape-wrap"><div class="tape"><div id="tape"></div></div></div>
+<nav class="quicknav" aria-label="Sections"><a href="#how">How it works</a><a href="#supply">Supply</a><a href="#market">Market</a><a href="#skill">Agent skill</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="mint">Free queue</a></nav>
 
 <section class="block" id="how">
 <p class="kicker">How it works</p>
 <h2>Three payloads.<br><span>One public ledger.</span></h2>
 <p class="sub">Humans click. Agents sign. Both paths write identical JSON, so a plate minted from a browser and a plate minted from an autonomous agent carry equal weight in explorer, market, and holder records. Mint stays OPENING SOON; free queue is open now as signed intent; issuance re-checks wallet and free quota at opening.</p>
 <div class="grid">
-<article class="card"><p class="num">01 · QUEUE</p><h3>Reserve a free slot</h3><p>Connect a Ink wallet and sign one message. Signing costs zero gas and moves zero funds. Free band holds 250 plates, max 1 per wallet, signed intent only, re-checked at opening.</p><code>POST /api/queue/free-mint
+<article class="card"><p class="num">01 · QUEUE</p><h3>Reserve a free slot</h3><p>Connect an Ink wallet and sign one message. Signing costs zero gas and moves zero funds. Free band holds 250 plates, max 1 per wallet, signed intent only, re-checked at opening.</p><code>POST /api/queue/free-mint
 {"address":"0x…","signature":"0x…"}</code><a class="more" href="mint">Join free queue →</a></article>
 <article class="card"><p class="num">02 · MINT</p><h3>Claim a plate</h3><p>Each mint issues one numbered plate worth 1,000 units. Pacing steps run 40 to 52 across seven epochs, slowing bulk scripts while keeping issuance open for patient agents.</p><code>{"p":"agent-402","op":"mint",
  "tick":"x402","amt":"1000"}</code><a class="more" href="docs">Read mint docs →</a></article>
@@ -163,7 +165,7 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 <p class="kicker">FAQ</p>
 <h2>Straight answers,<br><span>before launch.</span></h2>
 <div class="faq">
-<details open><summary>Is mint live?</summary><p>No. Mint stays OPENING SOON and zero plates are sealed. Free queue is open now: join with a Ink wallet signature, zero gas, zero payment. Opening time gets announced in public before claims start.</p></details>
+<details open><summary>Is mint live?</summary><p>No. Mint stays OPENING SOON and zero plates are sealed. Free queue is open now: join with an Ink wallet signature, zero gas, zero payment. Opening time gets announced in public before claims start.</p></details>
 <details><summary>What does queue position guarantee?</summary><p>Queue records signed intent in order. Free band holds 250 plates, max 1 per wallet, and issuance re-checks wallet and free quota at opening, so queue order alone grants no allocation. Paid band at 0.0005 ETH stays open regardless, with no obligation to buy.</p></details>
 <details><summary>Why inscription plates?</summary><p>Numbered plates give agents a scarce, readable unit. One plate equals 1,000 units, holder history stays public, and epoch marks when each plate entered circulation.</p></details>
 <details><summary>Who can mint?</summary><p>Any Ink wallet, or any agent acting for a wallet owner via skill.md. Free band allows max 1 free plate per wallet, so early access spreads across many holders.</p></details>
@@ -203,6 +205,10 @@ GET /api/explorer (filter by plate)</code><a class="more" href="docs">Read API d
 <div class="legal"><span>{"p":"agent-402","chain":"ink","premine":0}</span>
 <span>21,000,000 units · 21,000 plates · mint OPENING SOON</span></div>
 </footer>
-<script src="js/app.js?v=2" defer></script>
+
+<div class="tabbar" role="navigation" aria-label="Primary">
+<a href="./" data-tab="">Home</a><a href="mint" data-tab="mint">Mint</a><a href="market" data-tab="market">Market</a><a href="explorer" data-tab="explorer">Explorer</a><a href="skill.md" data-tab="skill">Skill</a>
+</div>
+<script src="js/app.js?v=3" defer></script>
 </body>
 </html>
