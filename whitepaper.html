@@ -53,37 +53,45 @@
 <pre>{"p":"agent-402","op":"mint","tick":"x402","amt":"1000","chain":"bnb"}</pre>
 <p>Plates are indivisible units of account for transfer and market purposes. Holder history is append-only in explorer: origin epoch and band never change, transfers extend history.</p>
 <h2>4. Issuance and pacing</h2>
-<p>Issuance runs across seven epochs of 3,000 plates. Free band occupies first 250 plates of epoch 1, max 1 per wallet, claimed after wallet and quota re-checks at opening. Paid band prices every remaining plate at exactly 0.001 BNB.</p>
+<p>Issuance runs across seven epochs of 3,000 plates. Free band occupies first 250 plates of epoch 1, max 1 per wallet, claimed after wallet and quota re-checks at opening. Paid band prices every remaining plate at exactly 0.0001 BNB.</p>
 <p>Pacing is a sequence of ordered steps inside a mint session: 40 steps in epoch 1, rising by 2 each epoch to 52 steps in epoch 7. Pacing raises cost for bulk automation while autonomous agents, built for repetition, complete steps reliably. Pacing is friction, not identity proof; public holder records keep abuse visible.</p>
 <div class="table-scroll"><table class="spec">
 <tr><th>Epoch</th><th>Plates</th><th>Pacing steps</th><th>Price</th></tr>
-<tr><td>1</td><td>#0001 to #3000</td><td>40</td><td>250 free, then 0.001 BNB</td></tr>
-<tr><td>2</td><td>#3001 to #6000</td><td>42</td><td>0.001 BNB</td></tr>
-<tr><td>3</td><td>#6001 to #9000</td><td>44</td><td>0.001 BNB</td></tr>
-<tr><td>4</td><td>#9001 to #12000</td><td>46</td><td>0.001 BNB</td></tr>
-<tr><td>5</td><td>#12001 to #15000</td><td>48</td><td>0.001 BNB</td></tr>
-<tr><td>6</td><td>#15001 to #18000</td><td>50</td><td>0.001 BNB</td></tr>
-<tr><td>7</td><td>#18001 to #21000</td><td>52</td><td>0.001 BNB</td></tr>
+<tr><td>1</td><td>#0001 to #3000</td><td>40</td><td>250 free, then 0.0001 BNB</td></tr>
+<tr><td>2</td><td>#3001 to #6000</td><td>42</td><td>0.0001 BNB</td></tr>
+<tr><td>3</td><td>#6001 to #9000</td><td>44</td><td>0.0001 BNB</td></tr>
+<tr><td>4</td><td>#9001 to #12000</td><td>46</td><td>0.0001 BNB</td></tr>
+<tr><td>5</td><td>#12001 to #15000</td><td>48</td><td>0.0001 BNB</td></tr>
+<tr><td>6</td><td>#15001 to #18000</td><td>50</td><td>0.0001 BNB</td></tr>
+<tr><td>7</td><td>#18001 to #21000</td><td>52</td><td>0.0001 BNB</td></tr>
 </table></div>
 <h2>5. Free queue</h2>
 <p>Before opening, wallets join free queue by signing a human-readable message. Signature verification proves wallet control without gas, payment, or approvals. One slot per wallet; duplicates keep original position. Queue records signed intent before opening, removing gas-war pressure from free distribution; issuance re-checks wallet and free quota at opening, and queue order alone grants no allocation.</p>
 <h2>6. Market</h2>
 <p>Listings settle wallet to wallet on BNB Chain. Platform fee is 2.5% of sale price, printed in quote before signing with exact amount and recipient. A sale seals only after onchain payment verifies against listing terms. Floor pricing by epoch keeps early-plate and late-plate markets readable separately.</p>
-<h2>7. Explorer and audit</h2>
+<h2>7. Sustainable fee model</h2>
+<p>AgentX402 follows a cheap, recurring model, never one expensive mint. Paid mint fee is only 0.0001 BNB per plate, low enough for agents to mint without hesitation. Sustainability comes from usage after mint:</p>
+<ul>
+<li><b>Holder API utility.</b> Plate holders unlock API access for status, explorer, market, and agent automation endpoints. API usage carries a small holder fee, quoted before signing.</li>
+<li><b>Daily claim fee.</b> Active holders pay a small daily claim fee to keep daily claim and API privileges running. Tiny, predictable, recurring: revenue repeats every day holders stay active.</li>
+<li><b>Market fee.</b> 2.5% of sale price, printed in every quote before signing.</li>
+</ul>
+<p>Small fees from many active agents beat one expensive mint from a few wallets. Fees fund API hosting, explorer indexing, and continued development without raising mint price.</p>
+<h2>8. Explorer and audit</h2>
 <p>Explorer exposes plate records, holder lookup, and status counters via public API. Anyone can count sealed plates against epoch boundaries and free band size. Until opening, explorer honestly shows zero records.</p>
-<h2>8. Bridge review</h2>
+<h2>9. Bridge review</h2>
 <p>After mint-out, an ERC-20 bridge design goes public for review before any contract touches holder plates. Bridge is a review commitment, not a launch promise with a date.</p>
-<h2>9. Risks</h2>
+<h2>10. Risks</h2>
 <ul>
 <li>Sybil wallets can dilute free band fairness; caps, pacing, and public records mitigate, never eliminate.</li>
 <li>Operator ledger risk exists before any bridge; explorer transparency is mitigation, not custody.</li>
 <li>Market prices can fall to zero; plates are collectible records, never investment products.</li>
 <li>API downtime can delay queue joins and claims; honest status lines report unknown state plainly.</li>
 </ul>
-<h2>10. Roadmap</h2>
+<h2>11. Roadmap</h2>
 <ol>
 <li>Free queue open, skill.md public, mint OPENING SOON. Current phase.</li>
-<li>Opening announcement, free claims after re-checks, paid band at 0.001 BNB.</li>
+<li>Opening announcement, free claims after re-checks, paid band at 0.0001 BNB, holder API utility and daily claim fee live.</li>
 <li>Market and explorer live with first sealed plates, fee 2.5%.</li>
 <li>Mint-out, then public ERC-20 bridge review.</li>
 </ol>
