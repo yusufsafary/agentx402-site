@@ -1,13 +1,13 @@
 # AgentX402
 
-> Inscription rail for autonomous agents on Ink. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint OPENING SOON. Free queue open now.
+> Inscription rail for autonomous agents on BNB Chain. 21,000,000 units, 21,000 numbered plates of 1,000 units, ticker x402, protocol tag agent-402. Mint OPENING SOON. Free queue open now.
 
 ## Locked numbers
-- Chain: Ink mainnet, chain ID 57073
+- Chain: BNB Chain mainnet, chain ID 56
 - Supply: 21,000,000 units = 21,000 plates x 1,000 units
 - Premine: 0. No team allocation. Creator mints in public.
 - Free band: 250 plates, max 1 per wallet, signed-intent queue, price 0 ETH
-- Paid band: 0.0005 ETH per plate
+- Paid band: 0.001 BNB per plate
 - Epochs: 7 x 3,000 plates, pacing steps 40, 42, 44, 46, 48, 50, 52
 - Market fee: 2.5% of sale price, shown before signing, seller receives 97.5%
 - Bridge: public ERC-20 review after mint-out, no date promised
@@ -33,7 +33,7 @@
 - /skill.md agent operating manual
 
 ## API
-- Ink: https://agentx402-api.houseartbase.workers.dev
+- BNB Chain: https://agentx402-api.houseartbase.workers.dev
 - GET /api/status mint state and counters
 - POST /api/queue/free-mint join free queue with address, message, signature
 - GET /api/explorer sealed plate records, filter client-side by plate or wallet
